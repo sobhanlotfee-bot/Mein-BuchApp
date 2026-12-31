@@ -1,0 +1,2359 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بازی امتحانی مطالعات اجتماعی - درس ۲ تا ۱۰</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-grad: radial-gradient(circle at 88% 6%, #ccfbf1 0%, #f8fafc 48%, #ecfdf5 100%);
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --card-border: rgba(15, 23, 42, 0.12);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0f766e;
+      --accent-soft: rgba(15, 118, 110, 0.13);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.accent-amber   { --accent: #b45309; --accent-soft: rgba(180, 83, 9, 0.14); }
+    body.accent-emerald { --accent: #047857; --accent-soft: rgba(4, 120, 87, 0.14); }
+    body.theme-dark {
+      --bg-grad: radial-gradient(circle at 88% 6%, #0f172a 0%, #020617 65%, #062826 100%);
+      --card-bg: rgba(15, 23, 42, 0.94);
+      --card-border: rgba(148, 163, 184, 0.22);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    body.theme-night {
+      --bg-grad: radial-gradient(circle at 88% 6%, #fef3c7 0%, #fffbeb 55%, #fde68a 100%);
+      --card-bg: rgba(255, 251, 235, 0.97);
+      --card-border: rgba(180, 83, 9, 0.22);
+      --text-main: #292524;
+      --text-muted: #57534e;
+    }
+    body.theme-contrast {
+      --bg-grad: #ffffff;
+      --card-bg: #ffffff;
+      --card-border: #0f172a;
+      --text-main: #000000;
+      --text-muted: #1e293b;
+      --accent: #0f766e;
+      --accent-soft: rgba(15, 118, 110, 0.16);
+    }
+    body {
+      font-family: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      transition: background 0.35s var(--ease-smooth), color 0.25s var(--ease-smooth);
+    }
+    .tile-pattern {
+      background-image: radial-gradient(var(--accent-soft) 1.25px, transparent 1.25px);
+      background-size: 22px 22px;
+    }
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 30px -14px rgba(15, 23, 42, 0.15);
+      transition: transform 0.22s var(--ease-smooth), border-color 0.22s var(--ease-smooth);
+    }
+    .smooth-btn {
+      transition: transform 0.16s var(--ease-smooth), background-color 0.2s var(--ease-smooth), border-color 0.2s var(--ease-smooth);
+    }
+    .smooth-btn:active:not(:disabled) { transform: scale(0.97); }
+    .accent-bg { background-color: var(--accent); }
+    .accent-text { color: var(--accent); }
+    .accent-border { border-color: var(--accent); }
+    .accent-soft-bg { background-color: var(--accent-soft); }
+    .muted-text { color: var(--text-muted); }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop { animation: popIn 0.28s var(--ease-smooth) both; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .animate-shake { animation: shake 0.3s var(--ease-smooth); }
+    @keyframes wave {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1.3); }
+    }
+    .wave-bar { animation: wave 0.7s ease-in-out infinite; transform-origin: bottom; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .glass-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="antialiased tile-pattern">
+  <div id="fallbackErrorBanner" class="hidden max-w-5xl mx-auto mt-3 px-4">
+    <div class="p-4 rounded-2xl bg-rose-900 text-white text-sm font-bold flex items-center justify-between gap-3">
+      <span id="fallbackErrorText">خطایی در بارگذاری رخ داد؛ حالت ایمن فعال شد.</span>
+      <button type="button" id="reloadSafeBtn" class="px-3 py-1.5 rounded-xl bg-white text-rose-950 text-xs font-black">بارگذاری مجدد</button>
+    </div>
+  </div>
+
+  <div id="app" class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-24 sm:pb-10 space-y-4">
+    <header class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-950 text-xs font-extrabold">توجه: مطالعات اجتماعی چهارم دبستان</span>
+            <span id="xpBadge" class="px-3 py-1 rounded-full accent-soft-bg accent-text text-xs font-extrabold">سطح ۱ • ۰ XP</span>
+            <span id="storageBadge" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-950 text-xs font-bold">ذخیره محلی</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-black">بازی امتحانی تعاملی (درس ۲ تا ۱۰)</h1>
+          <p class="text-xs muted-text">فقط سؤال‌های درس‌های ۲ تا ۱۰ (بدون متن درس‌نامه؛ دسته‌بندی بر اساس شمارهٔ درس).</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button type="button" data-action="add-q" class="smooth-btn px-3 py-2 rounded-2xl accent-bg text-white text-xs font-bold">+ سؤال</button>
+          <button type="button" data-action="caps" class="smooth-btn px-3 py-2 rounded-2xl bg-slate-800 text-white text-xs font-bold">۵۰۰ قابلیت</button>
+          <button type="button" data-action="report" class="smooth-btn px-3 py-2 rounded-2xl bg-emerald-700 text-white text-xs font-bold">کارنامه</button>
+          <button type="button" data-action="settings" class="smooth-btn px-3 py-2 rounded-2xl bg-amber-700 text-white text-xs font-bold">تنظیمات</button>
+          <button type="button" id="soundBtn" data-action="sound" aria-pressed="true" class="smooth-btn px-3 py-2 rounded-2xl border border-slate-300 bg-white/90 text-slate-900 text-xs font-bold">🔊 صدا</button>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2 pt-2 border-t border-slate-200/70 no-print">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs font-extrabold muted-text ml-1">درس‌ها:</span>
+          <div id="rangeFilterBar" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="typeFilterBar" class="flex flex-wrap items-center gap-1.5"></div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="modeSelect" aria-label="حالت آزمون" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs font-bold">
+              <option value="practice">تمرین آزاد</option>
+              <option value="exam">امتحان زمان‌دار (قفل پس از ثبت)</option>
+              <option value="quick5">کوئیز سریع ۵ دقیقه‌ای</option>
+              <option value="mistakes">مرور غلط‌ها</option>
+            </select>
+            <label class="inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer px-2 py-1">
+              <input id="heartsCheckbox" type="checkbox" class="rounded" />
+              ۵ قلب
+            </label>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="stage" role="main"></main>
+  </div>
+
+  <nav class="sm:hidden fixed bottom-0 inset-x-0 z-40 glass-card border-t px-2 py-2 flex justify-around text-xs font-extrabold no-print" aria-label="منوی سریع">
+    <button type="button" data-action="reset-filter" class="smooth-btn px-3 py-1.5 rounded-xl">همه</button>
+    <button type="button" data-action="mistakes" class="smooth-btn px-3 py-1.5 rounded-xl">غلط‌ها</button>
+    <button type="button" data-action="report" class="smooth-btn px-3 py-1.5 rounded-xl">کارنامه</button>
+    <button type="button" data-action="caps" class="smooth-btn px-3 py-1.5 rounded-xl">۵۰۰ مورد</button>
+  </nav>
+
+  <div id="modalBackdrop" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="modalCard" class="glass-card rounded-3xl max-w-3xl w-full max-h-[88vh] overflow-y-auto p-5 sm:p-6 space-y-4 animate-pop"></div>
+  </div>
+
+  <div id="toastBox" class="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none flex flex-col items-center gap-2 no-print" aria-live="polite"></div>
+
+  <script id="questionBankJson" type="application/json">
+[
+  {
+    "id": 201,
+    "lesson": "lesson-2",
+    "range": "lesson-2",
+    "page": 2,
+    "type": "fill",
+    "typeLabel": "کامل کنید",
+    "hint": "جایگاه نمازگزاران و جهت نماز را در نظر بگیرید.",
+    "prompt": "مردم ............... امام جماعت در صف‌های منظم رو به ............... می‌ایستند.",
+    "accepted": [
+      "پشت سر - قبله",
+      "پشت - قبله",
+      "پشت سر قبله"
+    ],
+    "modelAnswer": "پشت سر / قبله",
+    "explanation": "نمازگزاران در صف‌های منظم پشت سر امام جماعت و رو به قبله می‌ایستند.",
+    "keywords": [
+      "پشت سر",
+      "قبله"
+    ]
+  },
+  {
+    "id": 202,
+    "lesson": "lesson-2",
+    "range": "lesson-2",
+    "page": 2,
+    "type": "fill",
+    "typeLabel": "کامل کنید",
+    "hint": "مناسبت‌های دینی شادی‌آفرین.",
+    "prompt": "مسجد محل برگزاری جشن‌های مربوط به ............... است.",
+    "accepted": [
+      "اعیاد مذهبی",
+      "اعیاد",
+      "جشن‌های مذهبی"
+    ],
+    "modelAnswer": "اعیاد مذهبی",
+    "explanation": "مسجد محل برگزاری جشن‌های اعیاد مذهبی و مراسم عزاداری است.",
+    "keywords": [
+      "اعیاد",
+      "مذهبی"
+    ]
+  },
+  {
+    "id": 203,
+    "lesson": "lesson-2",
+    "range": "lesson-2",
+    "page": 2,
+    "type": "fill",
+    "typeLabel": "کامل کنید",
+    "hint": "جایگاه امام جماعت در مسجد.",
+    "prompt": "در مسجد برای نماز، امام جماعت جلوتر از همه در ............... قرار می‌گیرد.",
+    "accepted": [
+      "محراب",
+      "جایگاه محراب"
+    ],
+    "modelAnswer": "محراب",
+    "explanation": "امام جماعت در محراب می‌ایستد.",
+    "keywords": [
+      "محراب"
+    ]
+  },
+  {
+    "id": 204,
+    "lesson": "lesson-2",
+    "range": "lesson-2",
+    "page": 2,
+    "type": "fill",
+    "typeLabel": "کامل کنید",
+    "hint": "دو فعالیت بدنی و آرامش‌بخش.",
+    "prompt": "مردم برای ............... و ............... به بوستان محله می‌روند.",
+    "accepted": [
+      "استراحت - ورزش",
+      "استراحت و ورزش",
+      "تفریح - ورزش"
+    ],
+    "modelAnswer": "استراحت / ورزش",
+    "explanation": "بوستان‌ها برای استراحت، ورزش و تفریح استفاده می‌شوند.",
+    "keywords": [
+      "استراحت",
+      "ورزش"
+    ]
+  },
+  {
+    "id": 205,
+    "lesson": "lesson-2",
+    "range": "lesson-2",
+    "page": 2,
+    "type": "fill",
+    "typeLabel": "کامل کنید",
+    "hint": "مکان مذهبی یا فضای سبز محله.",
+    "prompt": "یکی از محل‌های اجتماع مردم در محله ............... است.",
+    "accepted": [
+      "مسجد",
+      "بوستان",
+      "پارک"
+    ],
+    "modelAnswer": "مسجد (یا بوستان)",
+    "explanation": "مسجد و بوستان از محل‌های اجتماع مردم محله هستند.",
+    "keywords": [
+      "مسجد",
+      "بوستان"
+    ]
+  },
+  {
+    "id": 206,
+    "lesson": "lesson-2",
+    "range": "lesson-2",
+    "page": 2,
+    "type": "tf",
+    "typeLabel": "صحیح یا غلط",
+    "hint": "نقش اجتماعی مسجد را بررسی کنید.",
+    "prompt": "مسجد یکی از محل‌های اجتماع مردم محله است.",
+    "correctBool": true,
+    "modelAnswer": "صحیح",
+    "explanation": "مسجد مرکز دینی و اجتماعی محله است.",
+    "keywords": [
+      "صحیح",
+      "مسجد"
+    ]
+  },
+  {
+    "id": 207,
+    "lesson": "lesson-2",
+    "range": "lesson-2",
+    "page": 2,
+    "type": "tf",
+    "typeLabel": "صحیح یا غلط",
+    "hint": "به قید «فقط» دقت کنید.",
+    "prompt": "مردم در مسجد فقط به عبادت خدا می‌پردازند.",
+    "correctBool": false,
+    "modelAnswer": "غلط",
+    "explanation": "در مسجد مشورت برای حل مشکلات محله و مراسم جشن و عزاداری هم انجام می‌شود.",
+    "keywords": [
+      "غلط",
+      "مشورت"
+    ]
+  },
+  {
+    "id": 208,
+    "lesson": "lesson-2",
+    "range": "lesson-2",
+    "page": 2,
+    "type": "tf",
+    "typeLabel": "صحیح یا غلط",
+    "hint": "محل ایستادن نمازگزاران نسبت به امام.",
+    "prompt": "مردم در مسجد برای نماز، در کنار امام جماعت رو به قبله می‌ایستند.",
+    "correctBool": false,
+    "modelAnswer": "غلط",
+    "explanation": "نمازگزاران پشت سر امام جماعت می‌ایستند؛ امام در محراب قرار می‌گیرد.",
+    "keywords": [
+      "غلط",
+      "پشت سر"
+    ]
+  },
+  {
+    "id": 209,
+    "lesson": "lesson-2",
+    "range": "lesson-2",
+    "page": 2,
+    "type": "tf",
+    "typeLabel": "صحیح یا غلط",
+    "hint": "مراقبت از فضای سبز عمومی.",
+    "prompt": "خوب است که از بوستان گل بچینیم و به مادر و پدر خود هدیه کنیم.",
+    "correctBool": false,
+    "modelAnswer": "غلط",
+    "explanation": "چیدن گل‌ها و آسیب زدن به فضای سبز نادرست است.",
+    "keywords": [
+      "غلط",
+      "مراقبت"
+    ]
+  },
+  {
+    "id": 210,
+    "lesson": "lesson-2",
+    "range": "lesson-2",
+    "page": 2,
+    "type": "tf",
+    "typeLabel": "صحیح یا غلط",
+    "hint": "تأثیر زمان بر محله.",
+    "prompt": "با گذشت زمان در محله تغییراتی به وجود می‌آید.",
+    "correctBool": true,
+    "modelAnswer": "صحیح",
+    "explanation": "ساخت‌وساز، امکانات و جمعیت محله با گذشت زمان تغییر می‌کنند.",
+    "keywords": [
+      "صحیح",
+      "تغییر"
+    ]
+  },
+  {
+    "id": 211,
+    "lesson": "lesson-2",
+    "range": "lesson-2",
+    "page": 2,
+    "type": "open",
+    "typeLabel": "تشریحی",
+    "hint": "چهار مکان محله را نام ببرید.",
+    "prompt": "چهار مورد از مکان‌هایی که معمولاً در محله‌ها می‌توان مشاهده کرد، نام ببرید.",
+    "modelAnswer": "مسجد، بوستان، مدرسه، درمانگاه (یا نانوایی و فروشگاه).",
+    "explanation": "هر محله مکان‌های خدماتی، آموزشی و تفریحی دارد.",
+    "keywords": [
+      "مسجد",
+      "بوستان",
+      "مدرسه",
+      "درمانگاه"
+    ]
+  },
+  {
+    "id": 212,
+    "lesson": "lesson-2",
+    "range": "lesson-2",
+    "page": 2,
+    "type": "open",
+    "typeLabel": "تشریحی",
+    "hint": "پنج کار عبادی و اجتماعی در مسجد.",
+    "prompt": "پنج مورد از کارهایی که مردم محله در مسجد انجام می‌دهند بنویسید.",
+    "modelAnswer": "نماز جماعت، عبادت خدا، مشورت برای حل مشکلات، جشن اعیاد مذهبی، عزاداری.",
+    "explanation": "مسجد کارکرد عبادی و اجتماعی دارد.",
+    "keywords": [
+      "نماز",
+      "عبادت",
+      "مشورت",
+      "جشن",
+      "عزاداری"
+    ]
+  },
+  {
+    "id": 213,
+    "lesson": "lesson-2",
+    "range": "lesson-2",
+    "page": 2,
+    "type": "open",
+    "typeLabel": "تشریحی",
+    "hint": "فایدهٔ فضای سبز برای سلامت.",
+    "prompt": "چرا مردم به بوستان می‌روند؟",
+    "modelAnswer": "برای استراحت، ورزش، تفریح و استفاده از هوای تازه و فضای سبز.",
+    "explanation": "بوستان به سلامت و آرامش مردم کمک می‌کند.",
+    "keywords": [
+      "استراحت",
+      "ورزش",
+      "تفریح",
+      "هوا"
+    ]
+  },
+  {
+    "id": 214,
+    "lesson": "lesson-2",
+    "range": "lesson-2",
+    "page": 2,
+    "type": "open",
+    "typeLabel": "تشریحی",
+    "hint": "سه رفتار مراقبتی در بوستان.",
+    "prompt": "سه مورد از کارهایی که باید برای تمیز نگه‌داشتن و مراقبت از بوستان‌ها انجام دهیم بنویسید.",
+    "modelAnswer": "انداختن زباله در سطل، نچیدن گل‌ها، مراقبت از وسایل بازی و ورزشی.",
+    "explanation": "حفظ بوستان وظیفهٔ همگانی است.",
+    "keywords": [
+      "زباله",
+      "گل",
+      "وسایل",
+      "مراقبت"
+    ]
+  },
+  {
+    "id": 215,
+    "lesson": "lesson-2",
+    "range": "lesson-2",
+    "page": 2,
+    "type": "open",
+    "typeLabel": "تشریحی",
+    "hint": "سه تغییر در گذر زمان.",
+    "prompt": "سه مورد از تغییراتی را که ممکن است با گذشت زمان در محله ایجاد شود بنویسید.",
+    "modelAnswer": "ساخت بوستان جدید، تغییر ساختمان‌ها و خیابان‌ها، افزایش امکانات یا جمعیت.",
+    "explanation": "محله‌ها با گذشت زمان دگرگون می‌شوند.",
+    "keywords": [
+      "ساختمان",
+      "خیابان",
+      "بوستان",
+      "امکانات"
+    ]
+  },
+  {
+    "id": 216,
+    "lesson": "lesson-2",
+    "range": "lesson-2",
+    "page": 2,
+    "type": "mcq",
+    "typeLabel": "تستی",
+    "hint": "کدام گزینه در مسجد انجام نمی‌شود؟",
+    "prompt": "کدام یک از موارد زیر در مسجد انجام نمی‌شود؟",
+    "options": [
+      "مشورت برای حل مشکلات محله",
+      "عبادت خدا",
+      "استراحت و ورزش",
+      "برگزاری مراسم جشن در اعیاد مذهبی"
+    ],
+    "correctIndex": 2,
+    "modelAnswer": "۳) استراحت و ورزش",
+    "explanation": "استراحت و ورزش عمدتاً در بوستان‌ها و سالن‌های ورزشی است.",
+    "keywords": [
+      "استراحت",
+      "ورزش"
+    ]
+  },
+  {
+    "id": 217,
+    "lesson": "lesson-2",
+    "range": "lesson-2",
+    "page": 2,
+    "type": "mcq",
+    "typeLabel": "تستی",
+    "hint": "کدام کار بر عهدهٔ شهرداری و باغبان است؟",
+    "prompt": "کدام یک از موارد زیر جزو وظایف ما برای مراقبت از بوستان نیست؟",
+    "options": [
+      "آسیب نرساندن به وسایل ورزشی",
+      "نچیدن گل",
+      "قرار دادن زباله‌ها در جای مخصوص",
+      "کوتاه کردن چمن‌ها"
+    ],
+    "correctIndex": 3,
+    "modelAnswer": "۴) کوتاه کردن چمن‌ها",
+    "explanation": "کوتاه کردن چمن‌ها بر عهدهٔ شهرداری و باغبانان است.",
+    "keywords": [
+      "چمن"
+    ]
+  },
+  {
+    "id": 218,
+    "lesson": "lesson-2",
+    "range": "lesson-2",
+    "page": 2,
+    "type": "mcq",
+    "typeLabel": "تستی",
+    "hint": "مراسم‌های مسجد را مرور کنید.",
+    "prompt": "کدام یک از مراسم زیر در مسجد برگزار می‌شود؟",
+    "options": [
+      "جشن",
+      "عزاداری",
+      "دعا",
+      "همهٔ موارد"
+    ],
+    "correctIndex": 3,
+    "modelAnswer": "۴) همهٔ موارد",
+    "explanation": "جشن، عزاداری و دعا همگی در مسجد برگزار می‌شوند.",
+    "keywords": [
+      "همه"
+    ]
+  },
+  {
+    "id": 219,
+    "lesson": "lesson-2",
+    "range": "lesson-2",
+    "page": 2,
+    "type": "mcq",
+    "typeLabel": "تستی",
+    "hint": "هدف اصلی بوستان.",
+    "prompt": "در بیشتر محله‌ها بوستان یا فضای سبز وجود دارد که مردم برای ............... به آنجا می‌روند.",
+    "options": [
+      "استراحت و ورزش",
+      "مشورت",
+      "برگزاری جشن",
+      "حل مشکلات محله"
+    ],
+    "correctIndex": 0,
+    "modelAnswer": "۱) استراحت و ورزش",
+    "explanation": "هدف اصلی بوستان استراحت، تفریح و ورزش است.",
+    "keywords": [
+      "استراحت",
+      "ورزش"
+    ]
+  },
+  {
+    "id": 301,
+    "lesson": "lesson-3",
+    "range": "lesson-3",
+    "page": 3,
+    "type": "fill",
+    "typeLabel": "کامل کنید",
+    "hint": "هدف مکان‌های تولیدی و خدماتی.",
+    "prompt": "در هر محله مکان‌هایی برای تولید بعضی کالاها یا دادن بعضی خدمات به مردم وجود دارد که هدف آن‌ها ............... ساکنان محله است.",
+    "accepted": [
+      "رفع نیازهای",
+      "رفع نیاز"
+    ],
+    "modelAnswer": "رفع نیازهای",
+    "explanation": "مکان‌های تولیدی و خدماتی برای رفع نیازهای ساکنان محله ایجاد می‌شوند.",
+    "keywords": [
+      "رفع نیاز"
+    ]
+  },
+  {
+    "id": 302,
+    "lesson": "lesson-3",
+    "range": "lesson-3",
+    "page": 3,
+    "type": "fill",
+    "typeLabel": "کامل کنید",
+    "hint": "جدول درآمد، هزینه و پس‌انداز.",
+    "prompt": "به جدولی که در آن درآمد، هزینه و پس‌انداز نشان داده شده است ............... می‌گوییم.",
+    "accepted": [
+      "جدول بودجه",
+      "بودجه"
+    ],
+    "modelAnswer": "جدول بودجه",
+    "explanation": "جدول بودجه درآمد یا پول توجیبی، هزینه و پس‌انداز را نشان می‌دهد.",
+    "keywords": [
+      "بودجه"
+    ]
+  },
+  {
+    "id": 303,
+    "lesson": "lesson-3",
+    "range": "lesson-3",
+    "page": 3,
+    "type": "fill",
+    "typeLabel": "کامل کنید",
+    "hint": "معیار مقایسهٔ کالاها در جدول.",
+    "prompt": "برای انتخاب یک کالا می‌توانیم جدولی بکشیم و کالاها را با توجه به ............... امتیازبندی کنیم.",
+    "accepted": [
+      "ویژگی‌هایشان",
+      "ویژگی‌ها",
+      "ویژگی هایشان"
+    ],
+    "modelAnswer": "ویژگی‌هایشان",
+    "explanation": "مقایسهٔ ویژگی‌ها به انتخاب بهتر کمک می‌کند.",
+    "keywords": [
+      "ویژگی"
+    ]
+  },
+  {
+    "id": 304,
+    "lesson": "lesson-3",
+    "range": "lesson-3",
+    "page": 3,
+    "type": "fill",
+    "typeLabel": "کامل کنید",
+    "hint": "پولی که خرج می‌شود.",
+    "prompt": "............... پولی است که برای خرید کالاهای مورد نیاز خرج می‌کنیم.",
+    "accepted": [
+      "هزینه"
+    ],
+    "modelAnswer": "هزینه",
+    "explanation": "هزینه پولی است که برای خرید کالا و خدمات خرج می‌شود.",
+    "keywords": [
+      "هزینه"
+    ]
+  },
+  {
+    "id": 305,
+    "lesson": "lesson-3",
+    "range": "lesson-3",
+    "page": 3,
+    "type": "tf",
+    "typeLabel": "صحیح یا غلط",
+    "hint": "جایگاه پول توجیبی در بودجه.",
+    "prompt": "پول توجیبی درآمد است.",
+    "correctBool": true,
+    "modelAnswer": "صحیح",
+    "explanation": "پول توجیبی در جدول بودجه در بخش درآمد قرار می‌گیرد.",
+    "keywords": [
+      "درآمد"
+    ]
+  },
+  {
+    "id": 306,
+    "lesson": "lesson-3",
+    "range": "lesson-3",
+    "page": 3,
+    "type": "tf",
+    "typeLabel": "صحیح یا غلط",
+    "hint": "تفاوت هزینه و پس‌انداز.",
+    "prompt": "هزینه پولی است که برای خرید کالاهای مورد نیاز ذخیره می‌کنیم.",
+    "correctBool": false,
+    "modelAnswer": "غلط",
+    "explanation": "پولی که ذخیره می‌شود پس‌انداز است؛ هزینه پولی است که خرج می‌کنیم.",
+    "keywords": [
+      "پس‌انداز"
+    ]
+  },
+  {
+    "id": 307,
+    "lesson": "lesson-3",
+    "range": "lesson-3",
+    "page": 3,
+    "type": "tf",
+    "typeLabel": "صحیح یا غلط",
+    "hint": "مالکیت امکانات عمومی.",
+    "prompt": "امکاناتی که در هر محله ایجاد شده است به همهٔ مردم تعلق دارد.",
+    "correctBool": true,
+    "modelAnswer": "صحیح",
+    "explanation": "امکانات عمومی متعلق به همهٔ ساکنان محله است.",
+    "keywords": [
+      "عمومی"
+    ]
+  },
+  {
+    "id": 308,
+    "lesson": "lesson-3",
+    "range": "lesson-3",
+    "page": 3,
+    "type": "open",
+    "typeLabel": "تشریحی",
+    "hint": "تعریف درآمد و تقسیم شغل‌ها.",
+    "prompt": "درآمد را تعریف کنید و شغل‌ها را همراه با مثال نام ببرید.",
+    "modelAnswer": "درآمد پولی است که از راه کار کردن به دست می‌آید؛ شغل‌ها تولیدی (نانوایی، خیاطی) و خدماتی (بانک، سوپرمارکت) هستند.",
+    "explanation": "درآمد منبع اصلی هزینه و پس‌انداز است.",
+    "keywords": [
+      "درآمد",
+      "تولیدی",
+      "خدماتی"
+    ]
+  },
+  {
+    "id": 309,
+    "lesson": "lesson-3",
+    "range": "lesson-3",
+    "page": 3,
+    "type": "mcq",
+    "typeLabel": "تستی",
+    "hint": "کدام مورد خصوصی است؟",
+    "prompt": "کدام یک از موارد زیر جزء امکانات عمومی یک محله نیست؟",
+    "options": [
+      "باجهٔ تلفن",
+      "ایستگاه اتوبوس",
+      "دستگاه خودپرداز پول",
+      "خانه‌های مسکونی"
+    ],
+    "correctIndex": 3,
+    "modelAnswer": "۴) خانه‌های مسکونی",
+    "explanation": "خانه‌های مسکونی خصوصی هستند.",
+    "keywords": [
+      "مسکونی"
+    ]
+  },
+  {
+    "id": 310,
+    "lesson": "lesson-3",
+    "range": "lesson-3",
+    "page": 3,
+    "type": "mcq",
+    "typeLabel": "تستی",
+    "hint": "رابطهٔ درآمد، هزینه و پس‌انداز.",
+    "prompt": "کدام مورد صحیح است؟",
+    "options": [
+      "درآمد = هزینه + پس‌انداز",
+      "پس‌انداز = درآمد + هزینه",
+      "هزینه = درآمد + پس‌انداز",
+      "هیچ‌کدام"
+    ],
+    "correctIndex": 0,
+    "modelAnswer": "۱) درآمد = هزینه + پس‌انداز",
+    "explanation": "کل درآمد بین هزینه و پس‌انداز تقسیم می‌شود.",
+    "keywords": [
+      "درآمد",
+      "هزینه",
+      "پس‌انداز"
+    ]
+  },
+  {
+    "id": 401,
+    "lesson": "lesson-4",
+    "range": "lesson-4",
+    "page": 4,
+    "type": "fill",
+    "typeLabel": "کامل کنید",
+    "hint": "ابزار پایه برای تهیهٔ نقشه.",
+    "prompt": "برای تهیهٔ نقشه از ............... استفاده می‌کنند.",
+    "accepted": [
+      "عکس هوایی"
+    ],
+    "modelAnswer": "عکس هوایی",
+    "explanation": "عکس‌های هوایی مبنای ترسیم نقشه هستند.",
+    "keywords": [
+      "عکس هوایی"
+    ]
+  },
+  {
+    "id": 402,
+    "lesson": "lesson-4",
+    "range": "lesson-4",
+    "page": 4,
+    "type": "fill",
+    "typeLabel": "کامل کنید",
+    "hint": "ابزار پیدا کردن مکان‌ها.",
+    "prompt": "............... در پیدا کردن مکان‌ها به ما کمک می‌کند.",
+    "accepted": [
+      "نقشه"
+    ],
+    "modelAnswer": "نقشه",
+    "explanation": "نقشه موقعیت مکان‌ها و راه‌ها را نشان می‌دهد.",
+    "keywords": [
+      "نقشه"
+    ]
+  },
+  {
+    "id": 403,
+    "lesson": "lesson-4",
+    "range": "lesson-4",
+    "page": 4,
+    "type": "tf",
+    "typeLabel": "صحیح یا غلط",
+    "hint": "نقش راهنمای نقشه.",
+    "prompt": "اگر راهنما نباشد، می‌توانیم مکان‌های مختلف را روی نقشه تشخیص دهیم.",
+    "correctBool": false,
+    "modelAnswer": "غلط",
+    "explanation": "بدون راهنما معنای رنگ‌ها و علامت‌ها مشخص نیست.",
+    "keywords": [
+      "راهنما"
+    ]
+  },
+  {
+    "id": 404,
+    "lesson": "lesson-4",
+    "range": "lesson-4",
+    "page": 4,
+    "type": "tf",
+    "typeLabel": "صحیح یا غلط",
+    "hint": "زاویهٔ دید نقشه.",
+    "prompt": "برای کشیدن نقشهٔ کلاس باید تصور کنیم که از بالا به کلاس نگاه می‌کنیم.",
+    "correctBool": true,
+    "modelAnswer": "صحیح",
+    "explanation": "نقشه دید از بالا (عمودی) است.",
+    "keywords": [
+      "بالا"
+    ]
+  },
+  {
+    "id": 405,
+    "lesson": "lesson-4",
+    "range": "lesson-4",
+    "page": 4,
+    "type": "open",
+    "typeLabel": "تشریحی",
+    "hint": "معنای رنگ‌ها و علامت‌ها.",
+    "prompt": "راهنمای نقشه چه چیزهایی را مشخص می‌کند و اگر نباشد چه می‌شود؟",
+    "modelAnswer": "معنای رنگ‌ها و علامت‌ها را مشخص می‌کند؛ بدون آن نمی‌توان مکان‌ها را تشخیص داد.",
+    "explanation": "راهنما کلید خواندن نقشه است.",
+    "keywords": [
+      "رنگ",
+      "علامت",
+      "تشخیص"
+    ]
+  },
+  {
+    "id": 406,
+    "lesson": "lesson-4",
+    "range": "lesson-4",
+    "page": 4,
+    "type": "mcq",
+    "typeLabel": "تستی",
+    "hint": "کاربرد نقشه در سفر.",
+    "prompt": "اگر هیچ‌وقت به جایی نرفته باشیم با استفاده از نقشه می‌توانیم بفهمیم که:",
+    "options": [
+      "آن محل کجاست",
+      "چگونه می‌توان به آنجا رفت",
+      "از چه راهی می‌شود به آنجا رفت",
+      "همهٔ موارد"
+    ],
+    "correctIndex": 3,
+    "modelAnswer": "۴) همهٔ موارد",
+    "explanation": "نقشه هم مکان و هم مسیر رسیدن را نشان می‌دهد.",
+    "keywords": [
+      "همه"
+    ]
+  },
+  {
+    "id": 407,
+    "lesson": "lesson-4",
+    "range": "lesson-4",
+    "page": 4,
+    "type": "mcq",
+    "typeLabel": "تستی",
+    "hint": "در کنار هر نقشه چیست؟",
+    "prompt": "در کنار هر نقشه یک ............... وجود دارد.",
+    "options": [
+      "عکس",
+      "راهنما",
+      "نمودار",
+      "جدول"
+    ],
+    "correctIndex": 1,
+    "modelAnswer": "۲) راهنما",
+    "explanation": "راهنمای نقشه کنار آن قرار می‌گیرد.",
+    "keywords": [
+      "راهنما"
+    ]
+  },
+  {
+    "id": 501,
+    "lesson": "lesson-5",
+    "range": "lesson-5",
+    "page": 5,
+    "type": "fill",
+    "typeLabel": "کامل کنید",
+    "hint": "نهادهای ادارهٔ روستا.",
+    "prompt": "ادارهٔ هر روستا به عهدهٔ ............... و ............... آن روستاست.",
+    "accepted": [
+      "شورای اسلامی - دهیاری",
+      "شورای اسلامی و دهیاری"
+    ],
+    "modelAnswer": "شورای اسلامی و دهیاری",
+    "explanation": "شورای اسلامی و دهیاری امور روستا را پیگیری می‌کنند.",
+    "keywords": [
+      "شورا",
+      "دهیاری"
+    ]
+  },
+  {
+    "id": 502,
+    "lesson": "lesson-5",
+    "range": "lesson-5",
+    "page": 5,
+    "type": "fill",
+    "typeLabel": "کامل کنید",
+    "hint": "حرکت فصلی عشایر.",
+    "prompt": "عشایر برای چراندن دام از جایی به جای دیگر ............... می‌کنند.",
+    "accepted": [
+      "کوچ"
+    ],
+    "modelAnswer": "کوچ",
+    "explanation": "کوچ‌روی ویژگی اصلی زندگی عشایری است.",
+    "keywords": [
+      "کوچ"
+    ]
+  },
+  {
+    "id": 503,
+    "lesson": "lesson-5",
+    "range": "lesson-5",
+    "page": 5,
+    "type": "fill",
+    "typeLabel": "کامل کنید",
+    "hint": "معیار جمعیت شهرهای بزرگ.",
+    "prompt": "شهرهای بزرگ شهرهایی هستند که بیش از ............... نفر جمعیت دارند.",
+    "accepted": [
+      "یک میلیون",
+      "1 میلیون",
+      "۱ میلیون"
+    ],
+    "modelAnswer": "یک میلیون",
+    "explanation": "معیار شهر بزرگ جمعیت بالای یک میلیون نفر است.",
+    "keywords": [
+      "یک میلیون"
+    ]
+  },
+  {
+    "id": 504,
+    "lesson": "lesson-5",
+    "range": "lesson-5",
+    "page": 5,
+    "type": "tf",
+    "typeLabel": "صحیح یا غلط",
+    "hint": "محل کارخانه‌ها در شهر.",
+    "prompt": "معمولاً اداره‌ها و بیمارستان‌ها در اطراف شهر قرار دارند.",
+    "correctBool": false,
+    "modelAnswer": "غلط",
+    "explanation": "اداره‌ها و بیمارستان‌ها معمولاً در مرکز شهر قرار دارند و کارخانه‌ها در اطراف شهر.",
+    "keywords": [
+      "مرکز شهر"
+    ]
+  },
+  {
+    "id": 505,
+    "lesson": "lesson-5",
+    "range": "lesson-5",
+    "page": 5,
+    "type": "tf",
+    "typeLabel": "صحیح یا غلط",
+    "hint": "ادارهٔ اجرایی شهر.",
+    "prompt": "ادارهٔ شهرها بر عهدهٔ شورای اسلامی است.",
+    "correctBool": false,
+    "modelAnswer": "غلط",
+    "explanation": "ادارهٔ اجرایی شهر بر عهدهٔ شهرداری است.",
+    "keywords": [
+      "شهرداری"
+    ]
+  },
+  {
+    "id": 506,
+    "lesson": "lesson-5",
+    "range": "lesson-5",
+    "page": 5,
+    "type": "open",
+    "typeLabel": "تشریحی",
+    "hint": "علت کوچ و تولیدات عشایر.",
+    "prompt": "علت کوچ عشایر چیست و سه مورد از تولیدات آن‌ها را نام ببرید.",
+    "modelAnswer": "پیدا کردن مرتع و علوفهٔ تازه برای دام‌ها؛ تولیدات: گوشت، لبنیات، گلیم و جاجیم.",
+    "explanation": "کوچ تابع آب‌وهوا و مراتع است.",
+    "keywords": [
+      "دام",
+      "مرتع",
+      "گوشت",
+      "لبنیات"
+    ]
+  },
+  {
+    "id": 507,
+    "lesson": "lesson-5",
+    "range": "lesson-5",
+    "page": 5,
+    "type": "mcq",
+    "typeLabel": "تستی",
+    "hint": "کدام گزینه وظیفهٔ شهرداری نیست؟",
+    "prompt": "کدام مورد از وظایف شهرداری نیست؟",
+    "options": [
+      "ادارهٔ اجرایی شهر",
+      "زیبا نگه‌داشتن شهر",
+      "حفظ پاکیزگی شهر",
+      "تأمین امنیت شهر"
+    ],
+    "correctIndex": 3,
+    "modelAnswer": "۴) تأمین امنیت شهر",
+    "explanation": "تأمین امنیت بر عهدهٔ نیروی انتظامی است.",
+    "keywords": [
+      "امنیت"
+    ]
+  },
+  {
+    "id": 508,
+    "lesson": "lesson-5",
+    "range": "lesson-5",
+    "page": 5,
+    "type": "mcq",
+    "typeLabel": "تستی",
+    "hint": "استان داخلی بدون ساحل.",
+    "prompt": "کدام یک از استان‌های زیر در کنار دریای خزر قرار نگرفته است؟",
+    "options": [
+      "گلستان",
+      "مازندران",
+      "سمنان",
+      "گیلان"
+    ],
+    "correctIndex": 2,
+    "modelAnswer": "۳) سمنان",
+    "explanation": "سمنان استان داخلی است و به دریای خزر راه ندارد.",
+    "keywords": [
+      "سمنان"
+    ]
+  },
+  {
+    "id": 601,
+    "lesson": "lesson-6",
+    "range": "lesson-6",
+    "page": 6,
+    "type": "fill",
+    "typeLabel": "کامل کنید",
+    "hint": "طلوع خورشید.",
+    "prompt": "صبح‌ها خورشید در سمت ............... قرار دارد.",
+    "accepted": [
+      "شرق",
+      "مشرق"
+    ],
+    "modelAnswer": "شرق (مشرق)",
+    "explanation": "خورشید از شرق طلوع می‌کند.",
+    "keywords": [
+      "شرق"
+    ]
+  },
+  {
+    "id": 602,
+    "lesson": "lesson-6",
+    "range": "lesson-6",
+    "page": 6,
+    "type": "fill",
+    "typeLabel": "کامل کنید",
+    "hint": "عقربهٔ قطب‌نما.",
+    "prompt": "قطب‌نما یک عقربهٔ ............... دارد.",
+    "accepted": [
+      "مغناطیسی",
+      "آهنربایی"
+    ],
+    "modelAnswer": "مغناطیسی",
+    "explanation": "عقربهٔ قطب‌نما مغناطیسی است.",
+    "keywords": [
+      "مغناطیسی"
+    ]
+  },
+  {
+    "id": 603,
+    "lesson": "lesson-6",
+    "range": "lesson-6",
+    "page": 6,
+    "type": "tf",
+    "typeLabel": "صحیح یا غلط",
+    "hint": "رنگ نوک قطب‌نما.",
+    "prompt": "نوک غیررنگی قطب‌نما همیشه در جهت شمال می‌ایستد.",
+    "correctBool": false,
+    "modelAnswer": "غلط",
+    "explanation": "نوک رنگی قطب‌نما همیشه به سمت شمال قرار می‌گیرد.",
+    "keywords": [
+      "رنگی",
+      "شمال"
+    ]
+  },
+  {
+    "id": 604,
+    "lesson": "lesson-6",
+    "range": "lesson-6",
+    "page": 6,
+    "type": "open",
+    "typeLabel": "تشریحی",
+    "hint": "دست راست به سمت خورشید.",
+    "prompt": "در یک صبح آفتابی با توجه به موقعیت خورشید چگونه می‌توانیم جهت شمال را تعیین کنیم؟",
+    "modelAnswer": "دست راست به سمت خورشید (شرق) و دست چپ به سمت غرب؛ روبه‌رو شمال و پشت سر جنوب است.",
+    "explanation": "با استفاده از طلوع خورشید می‌توان جهت‌ها را یافت.",
+    "keywords": [
+      "شرق",
+      "خورشید",
+      "غرب",
+      "شمال"
+    ]
+  },
+  {
+    "id": 605,
+    "lesson": "lesson-6",
+    "range": "lesson-6",
+    "page": 6,
+    "type": "mcq",
+    "typeLabel": "تستی",
+    "hint": "وسیلهٔ تعیین شمال و جنوب.",
+    "prompt": "وسیله‌ای که جهت قطب شمال و جنوب زمین را نشان می‌دهد چه نام دارد؟",
+    "options": [
+      "کرهٔ جغرافیایی",
+      "نقشه",
+      "قطب‌نما",
+      "عکس هوایی"
+    ],
+    "correctIndex": 2,
+    "modelAnswer": "۳) قطب‌نما",
+    "explanation": "قطب‌نما جهت شمال و جنوب را مشخص می‌کند.",
+    "keywords": [
+      "قطب‌نما"
+    ]
+  },
+  {
+    "id": 701,
+    "lesson": "lesson-7",
+    "range": "lesson-7",
+    "page": 7,
+    "type": "fill",
+    "typeLabel": "کامل کنید",
+    "hint": "پژوهشگر محیط‌ها.",
+    "prompt": "به کسی که مکان‌های مختلف و زندگی مردم در این مکان‌ها را مطالعه می‌کند ............... می‌گویند.",
+    "accepted": [
+      "جغرافی‌دان",
+      "جغرافیدان"
+    ],
+    "modelAnswer": "جغرافی‌دان",
+    "explanation": "پژوهشگر محیط‌ها و زندگی مردم جغرافی‌دان است.",
+    "keywords": [
+      "جغرافی‌دان"
+    ]
+  },
+  {
+    "id": 702,
+    "lesson": "lesson-7",
+    "range": "lesson-7",
+    "page": 7,
+    "type": "tf",
+    "typeLabel": "صحیح یا غلط",
+    "hint": "تفاوت مورخ و جغرافی‌دان.",
+    "prompt": "به کسانی که دربارهٔ زندگی انسان‌ها و آنچه در گذشته اتفاق افتاده تحقیق می‌کنند جغرافی‌دان می‌گویند.",
+    "correctBool": false,
+    "modelAnswer": "غلط",
+    "explanation": "آن‌ها مورخ هستند، نه جغرافی‌دان.",
+    "keywords": [
+      "مورخ"
+    ]
+  },
+  {
+    "id": 703,
+    "lesson": "lesson-7",
+    "range": "lesson-7",
+    "page": 7,
+    "type": "open",
+    "typeLabel": "تشریحی",
+    "hint": "شش ابزار مطالعهٔ جغرافیا.",
+    "prompt": "شش مورد از وسایلی که جغرافی‌دان‌ها استفاده می‌کنند نام ببرید.",
+    "modelAnswer": "نقشه، کرهٔ جغرافیایی، عکس، فیلم، نرم‌افزار و کتاب.",
+    "explanation": "جغرافی‌دان‌ها از ابزارهای متنوعی بهره می‌برند.",
+    "keywords": [
+      "نقشه",
+      "کره",
+      "عکس",
+      "فیلم",
+      "نرم‌افزار",
+      "کتاب"
+    ]
+  },
+  {
+    "id": 704,
+    "lesson": "lesson-7",
+    "range": "lesson-7",
+    "page": 7,
+    "type": "mcq",
+    "typeLabel": "تستی",
+    "hint": "مهم‌ترین ابزار جغرافیا.",
+    "prompt": "مهم‌ترین وسیلهٔ مطالعه در جغرافیا ............... است.",
+    "options": [
+      "عکس",
+      "فیلم",
+      "کتاب",
+      "نقشه"
+    ],
+    "correctIndex": 3,
+    "modelAnswer": "۴) نقشه",
+    "explanation": "نقشه مهم‌ترین وسیلهٔ مطالعه در جغرافیاست.",
+    "keywords": [
+      "نقشه"
+    ]
+  },
+  {
+    "id": 801,
+    "lesson": "lesson-8",
+    "range": "lesson-8",
+    "page": 8,
+    "type": "fill",
+    "typeLabel": "کامل کنید",
+    "hint": "نعمت تفکر.",
+    "prompt": "خداوند به انسان‌ها ............... داده تا بتوانند راه‌حل‌هایی برای مشکلات خود پیدا کنند.",
+    "accepted": [
+      "عقل",
+      "نیروی تفکر"
+    ],
+    "modelAnswer": "عقل (نیروی تفکر)",
+    "explanation": "انسان با عقل و تفکر ابزار ساخت و مشکلات را حل کرد.",
+    "keywords": [
+      "عقل",
+      "تفکر"
+    ]
+  },
+  {
+    "id": 802,
+    "lesson": "lesson-8",
+    "range": "lesson-8",
+    "page": 8,
+    "type": "tf",
+    "typeLabel": "صحیح یا غلط",
+    "hint": "تأثیر آتش.",
+    "prompt": "کشف آتش تغییرات زیادی در زندگی انسان‌ها به وجود آورد.",
+    "correctBool": true,
+    "modelAnswer": "صحیح",
+    "explanation": "آتش در پخت غذا، گرما و امنیت نقش مهمی داشت.",
+    "keywords": [
+      "آتش"
+    ]
+  },
+  {
+    "id": 803,
+    "lesson": "lesson-8",
+    "range": "lesson-8",
+    "page": 8,
+    "type": "open",
+    "typeLabel": "تشریحی",
+    "hint": "کشاورزی و کار گروهی.",
+    "prompt": "زندگی یکجانشینی چگونه شکل گرفت؟",
+    "modelAnswer": "با رواج کشاورزی، مراقبت از زمین‌ها کنار رودها و کار گروهی برای ساخت خانه‌های دائمی.",
+    "explanation": "کشاورزی و همکاری اساس یکجانشینی شد.",
+    "keywords": [
+      "کشاورزی",
+      "مراقبت",
+      "گروهی"
+    ]
+  },
+  {
+    "id": 804,
+    "lesson": "lesson-8",
+    "range": "lesson-8",
+    "page": 8,
+    "type": "mcq",
+    "typeLabel": "تستی",
+    "hint": "عامل سکونت دائمی.",
+    "prompt": "چه عاملی باعث شد انسان‌ها در یک جا ساکن شوند؟",
+    "options": [
+      "ساختن ابزار و وسایل",
+      "کشف آتش",
+      "رواج کشاورزی",
+      "شکار حیوانات"
+    ],
+    "correctIndex": 2,
+    "modelAnswer": "۳) رواج کشاورزی",
+    "explanation": "کشاورزی به یکجانشینی انجامید.",
+    "keywords": [
+      "کشاورزی"
+    ]
+  },
+  {
+    "id": 901,
+    "lesson": "lesson-9",
+    "range": "lesson-9",
+    "page": 9,
+    "type": "fill",
+    "typeLabel": "کامل کنید",
+    "hint": "مبادلهٔ کالا با کالا.",
+    "prompt": "داد و ستدهای اولیه به صورت ............... بود.",
+    "accepted": [
+      "پایاپای",
+      "کالا به کالا"
+    ],
+    "modelAnswer": "پایاپای",
+    "explanation": "پیش از رواج پول، مبادله به‌صورت پایاپای انجام می‌شد.",
+    "keywords": [
+      "پایاپای"
+    ]
+  },
+  {
+    "id": 902,
+    "lesson": "lesson-9",
+    "range": "lesson-9",
+    "page": 9,
+    "type": "tf",
+    "typeLabel": "صحیح یا غلط",
+    "hint": "پرستشگاه چغازنبیل.",
+    "prompt": "باقیماندهٔ پرستشگاه چغازنبیل در نزدیکی شهر شوش قرار دارد.",
+    "correctBool": true,
+    "modelAnswer": "صحیح",
+    "explanation": "زیگورات چغازنبیل در نزدیکی شوش در خوزستان است.",
+    "keywords": [
+      "چغازنبیل",
+      "شوش"
+    ]
+  },
+  {
+    "id": 903,
+    "lesson": "lesson-9",
+    "range": "lesson-9",
+    "page": 9,
+    "type": "open",
+    "typeLabel": "تشریحی",
+    "hint": "علت وضع قانون.",
+    "prompt": "چرا قانون در تمدن‌ها وضع شد و چه کسی قوانین را وضع می‌کرد؟",
+    "modelAnswer": "برای برقراری نظم و ادارهٔ شهرها و روستاها؛ فرمانروایان قوانین را وضع می‌کردند.",
+    "explanation": "قانون نظم اجتماعی را حفظ می‌کند.",
+    "keywords": [
+      "نظم",
+      "فرمانروایان"
+    ]
+  },
+  {
+    "id": 904,
+    "lesson": "lesson-9",
+    "range": "lesson-9",
+    "page": 9,
+    "type": "mcq",
+    "typeLabel": "تستی",
+    "hint": "تمدن ایلام در کدام ناحیه بود؟",
+    "prompt": "تمدن ایلام در کدام ناحیهٔ امروزی پدید آمد؟",
+    "options": [
+      "فارس",
+      "خوزستان",
+      "کرمان",
+      "اصفهان"
+    ],
+    "correctIndex": 1,
+    "modelAnswer": "۲) خوزستان",
+    "explanation": "تمدن ایلام در جنوب‌غربی ایران (خوزستان امروزی) شکل گرفت.",
+    "keywords": [
+      "خوزستان"
+    ]
+  },
+  {
+    "id": 1001,
+    "lesson": "lesson-10",
+    "range": "lesson-10",
+    "page": 10,
+    "type": "fill",
+    "typeLabel": "کامل کنید",
+    "hint": "نگهداری آثار باستانی.",
+    "prompt": "معمولاً اشیا و آثار تاریخی و باستانی را در ............... نگهداری می‌کنند.",
+    "accepted": [
+      "موزه",
+      "موزه‌ها"
+    ],
+    "modelAnswer": "موزه",
+    "explanation": "آثار تاریخی برای حفظ و نمایش در موزه نگهداری می‌شوند.",
+    "keywords": [
+      "موزه"
+    ]
+  },
+  {
+    "id": 1002,
+    "lesson": "lesson-10",
+    "range": "lesson-10",
+    "page": 10,
+    "type": "tf",
+    "typeLabel": "صحیح یا غلط",
+    "hint": "همکاری تاریخ و باستان‌شناسی.",
+    "prompt": "مورخان در مطالعات خود از دانش باستان‌شناسی استفاده می‌کنند.",
+    "correctBool": true,
+    "modelAnswer": "صحیح",
+    "explanation": "باستان‌شناسی با کشف و بررسی آثار به مورخان کمک می‌کند.",
+    "keywords": [
+      "باستان‌شناسی"
+    ]
+  },
+  {
+    "id": 1003,
+    "lesson": "lesson-10",
+    "range": "lesson-10",
+    "page": 10,
+    "type": "open",
+    "typeLabel": "تشریحی",
+    "hint": "مراحل کار باستان‌شناسان.",
+    "prompt": "مراحل کار باستان‌شناسان را بنویسید.",
+    "modelAnswer": "شناسایی مکان، حفاری و بیرون آوردن اشیا، آزمایش و مطالعهٔ دقیق آن‌ها.",
+    "explanation": "باستان‌شناسان روش علمی دارند.",
+    "keywords": [
+      "شناسایی",
+      "حفاری",
+      "مطالعه"
+    ]
+  },
+  {
+    "id": 1004,
+    "lesson": "lesson-10",
+    "range": "lesson-10",
+    "page": 10,
+    "type": "mcq",
+    "typeLabel": "تستی",
+    "hint": "محل موزهٔ ایران باستان.",
+    "prompt": "موزهٔ ایران باستان در کدام شهر قرار دارد؟",
+    "options": [
+      "ایلام",
+      "شوش",
+      "تهران",
+      "اصفهان"
+    ],
+    "correctIndex": 2,
+    "modelAnswer": "۳) تهران",
+    "explanation": "موزهٔ ایران باستان در تهران قرار دارد.",
+    "keywords": [
+      "تهران"
+    ]
+  }
+]
+  </script>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const memoryStorage = new Map();
+      const STORAGE_KEY = 'social_quiz_v8_lessons_state';
+      let usingMemoryFallback = false;
+      let lastFocusedEl = null;
+
+      const safeStorage = {
+        get(k) {
+          try { return localStorage.getItem(k); }
+          catch { usingMemoryFallback = true; return memoryStorage.get(k) ?? null; }
+        },
+        set(k, v) {
+          try { localStorage.setItem(k, v); }
+          catch { usingMemoryFallback = true; memoryStorage.set(k, v); }
+        }
+      };
+
+      const defaultState = () => ({
+        xp: 0,
+        streak: 0,
+        bestStreak: 0,
+        sound: true,
+        theme: 'light',
+        accent: 'teal',
+        fontSize: 16,
+        ttsRate: 1,
+        voiceMode: 'append',
+        heartsEnabled: false,
+        drafts: {},
+        flaggedIds: [],
+        customQuestions: [],
+        mistakeIds: [],
+        history: []
+      });
+
+      function loadState() {
+        const fb = defaultState();
+        try {
+          const raw = safeStorage.get(STORAGE_KEY);
+          if (!raw) return fb;
+          const p = JSON.parse(raw);
+          if (!p || typeof p !== 'object') return fb;
+          return {
+            ...fb,
+            ...p,
+            fontSize: Math.min(22, Math.max(14, Number(p.fontSize) || 16)),
+            ttsRate: Math.min(1.5, Math.max(0.75, Number(p.ttsRate) || 1)),
+            drafts: p.drafts && typeof p.drafts === 'object' ? p.drafts : {},
+            flaggedIds: Array.isArray(p.flaggedIds) ? p.flaggedIds : [],
+            customQuestions: Array.isArray(p.customQuestions) ? p.customQuestions : [],
+            mistakeIds: Array.isArray(p.mistakeIds) ? p.mistakeIds : [],
+            history: Array.isArray(p.history) ? p.history : []
+          };
+        } catch {
+          return fb;
+        }
+      }
+
+      let state = loadState();
+      function saveState() {
+        try {
+          safeStorage.set(STORAGE_KEY, JSON.stringify(state));
+          updateStorageBadge();
+        } catch {}
+      }
+
+      const PAGE_RANGES = [
+        { id: 'all', label: 'همه درس‌ها' },
+        { id: 'lesson-2', label: 'درس ۲' },
+        { id: 'lesson-3', label: 'درس ۳' },
+        { id: 'lesson-4', label: 'درس ۴' },
+        { id: 'lesson-5', label: 'درس ۵' },
+        { id: 'lesson-6', label: 'درس ۶' },
+        { id: 'lesson-7', label: 'درس ۷' },
+        { id: 'lesson-8', label: 'درس ۸' },
+        { id: 'lesson-9', label: 'درس ۹' },
+        { id: 'lesson-10', label: 'درس ۱۰' }
+      ];
+
+      const TYPES = [
+        { id: 'all', label: 'همه انواع' },
+        { id: 'fill', label: 'کامل کنید' },
+        { id: 'tf', label: 'صحیح/غلط' },
+        { id: 'mcq', label: 'تستی' },
+        { id: 'open', label: 'تشریحی' }
+      ];
+
+      const CAP_CATEGORIES = [
+        'صدا و دیکته', 'گیمیفیکیشن', 'انواع سؤال', 'تحلیل و کارنامه', 'طراحی و تم',
+        'دسترسی‌پذیری', 'مدیریت محتوا', 'حالت امتحانی', 'امنیت', 'هوش مصنوعی'
+      ];
+
+      function loadBaseQuestions() {
+        try {
+          const raw = document.getElementById('questionBankJson')?.textContent || '[]';
+          const list = JSON.parse(raw);
+          if (!Array.isArray(list)) return [];
+          return list.filter((q) => q && typeof q.prompt === 'string');
+        } catch {
+          return [];
+        }
+      }
+
+      const BASE_QUESTIONS = loadBaseQuestions();
+      const getAllQuestions = () => [...BASE_QUESTIONS, ...(state.customQuestions || [])];
+
+      const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+      const toFa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+      const cleanFa = (t) => String(t || '')
+        .replace(/ي/g, 'ی').replace(/ك/g, 'ک')
+        .replace(/\bمی\s+/g, 'می\u200c').replace(/\bنمی\s+/g, 'نمی\u200c')
+        .replace(/\s+([،.؟!؛:])/g, '$1')
+        .replace(/\s{2,}/g, ' ').trim();
+      const formalFa = (t) => cleanFa(t)
+        .replace(/\bمی‌خوام\b/g, 'می‌خواهم')
+        .replace(/\bمی‌شه\b/g, 'می‌شود')
+        .replace(/\bنمی‌شه\b/g, 'نمی‌شود');
+      const norm = (t) => cleanFa(t)
+        .replace(/\u200c/g, ' ')
+        .replace(/[ـ،.؟!؛:()\-/]/g, ' ')
+        .replace(/\s+/g, ' ').trim().toLowerCase();
+
+      function showErrorBanner(msg) {
+        const banner = document.getElementById('fallbackErrorBanner');
+        const txt = document.getElementById('fallbackErrorText');
+        if (banner && txt) {
+          txt.textContent = msg;
+          banner.classList.remove('hidden');
+        }
+      }
+
+      function toast(msg, kind = 'info') {
+        const box = document.getElementById('toastBox');
+        if (!box) return;
+        const el = document.createElement('div');
+        const cls = kind === 'error' ? 'bg-rose-700 text-white' : kind === 'warn' ? 'bg-amber-700 text-white' : 'bg-slate-900 text-white';
+        el.className = `px-4 py-2.5 rounded-2xl shadow-xl text-xs sm:text-sm font-bold animate-pop ${cls}`;
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(() => el.remove(), 2800);
+      }
+
+      const FX = (() => {
+        let ctx = null;
+        function play(freq, dur, type = 'sine') {
+          if (!state.sound) return;
+          try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            ctx = ctx || new AC();
+            if (ctx.state === 'suspended') ctx.resume();
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = type; o.frequency.value = freq;
+            g.gain.setValueAtTime(0.05, ctx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(); o.stop(ctx.currentTime + dur);
+          } catch {}
+        }
+        return {
+          ok: () => { play(587, 0.1, 'triangle'); setTimeout(() => play(880, 0.14, 'triangle'), 80); },
+          err: () => play(220, 0.18, 'sawtooth')
+        };
+      })();
+
+      const Speech = (() => {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let rec = null;
+        let listening = false;
+        let undoStack = [];
+        let onStatus = null;
+
+        function supported() { return Boolean(SR); }
+        function isListening() { return listening; }
+        function emit(st, msg) { if (typeof onStatus === 'function') onStatus(st, msg); }
+
+        function start(textareaId, qId, cb) {
+          if (!SR) {
+            emit('unsupported', 'مرورگر از دیکتهٔ صوتی پشتیبانی نمی‌کند؛ تایپ کنید.');
+            toast('دیکتهٔ صوتی در این مرورگر در دسترس نیست.', 'warn');
+            return;
+          }
+          stop();
+          onStatus = cb;
+          undoStack = [];
+          try {
+            rec = new SR();
+            rec.lang = 'fa-IR';
+            rec.interimResults = true;
+            rec.continuous = true;
+            rec.onstart = () => { listening = true; emit('listening', 'در حال گوش دادن (فارسی)...'); };
+            rec.onresult = (ev) => {
+              const ta = document.getElementById(textareaId);
+              if (!ta) return;
+              let finalChunk = '';
+              let interimChunk = '';
+              for (let i = ev.resultIndex; i < ev.results.length; i++) {
+                const tr = ev.results[i][0]?.transcript || '';
+                if (ev.results[i].isFinal) finalChunk += tr + ' ';
+                else interimChunk += tr;
+              }
+              if (finalChunk.trim()) {
+                undoStack.push(ta.value);
+                const cleaned = cleanFa(finalChunk);
+                ta.value = state.voiceMode === 'replace'
+                  ? cleaned
+                  : cleanFa(ta.value ? `${ta.value} ${cleaned}` : cleaned);
+                state.drafts[qId] = ta.value;
+                saveState();
+                refreshEssayStats(ta.value, qId);
+              }
+              if (interimChunk.trim()) {
+                emit('listening', `زنده: ${cleanFa(interimChunk)}`);
+              }
+            };
+            rec.onerror = (ev) => {
+              listening = false;
+              const map = {
+                'not-allowed': 'دسترسی میکروفون رد شد.',
+                'no-speech': 'صدایی شنیده نشد.',
+                'audio-capture': 'میکروفون یافت نشد.',
+                'network': 'خطای شبکه در تشخیص صوت.'
+              };
+              const m = map[ev?.error] || 'خطای میکروفون';
+              emit('error', m);
+              toast(m, 'error');
+            };
+            rec.onend = () => { listening = false; emit('idle', 'آمادهٔ ضبط صوتی (کلید M)'); };
+            rec.start();
+          } catch {
+            listening = false;
+            toast('امکان شروع ضبط صوتی نیست.', 'error');
+          }
+        }
+
+        function stop() {
+          listening = false;
+          if (rec) { try { rec.onend = null; rec.stop(); } catch {} rec = null; }
+          emit('idle', 'آمادهٔ ضبط صوتی (کلید M)');
+        }
+
+        function undo(textareaId, qId) {
+          const ta = document.getElementById(textareaId);
+          if (!ta || !undoStack.length) { toast('تکه‌ای برای واگرد نیست.', 'warn'); return; }
+          ta.value = undoStack.pop();
+          state.drafts[qId] = ta.value;
+          saveState();
+          refreshEssayStats(ta.value, qId);
+          toast('آخرین تکهٔ صوتی واگرد شد.');
+        }
+
+        function speak(text) {
+          if (!('speechSynthesis' in window)) { toast('خواندن صوتی پشتیبانی نمی‌شود.', 'warn'); return; }
+          try {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(String(text || ''));
+            u.lang = 'fa-IR';
+            u.rate = Math.min(1.5, Math.max(0.75, Number(state.ttsRate) || 1));
+            window.speechSynthesis.speak(u);
+          } catch {}
+        }
+
+        return { supported, isListening, start, stop, undo, speak };
+      })();
+
+      const session = {
+        range: 'all',
+        type: 'all',
+        mode: 'practice',
+        queue: [],
+        idx: 0,
+        score: 0,
+        streak: 0,
+        hearts: 5,
+        answered: false,
+        showHint: false,
+        openRevealed: false,
+        records: [],
+        elapsed: 0,
+        remaining: 300,
+        showSummary: false,
+        timer: null
+      };
+
+      function buildQueue() {
+        const all = getAllQuestions();
+        let list = [...all];
+        if (session.mode === 'mistakes') {
+          const set = new Set(state.mistakeIds);
+          const m = list.filter((q) => set.has(q.id));
+          list = m.length ? m : list;
+        }
+        if (session.range !== 'all') {
+          const r = list.filter((q) => q.range === session.range);
+          if (r.length) list = r;
+        }
+        if (session.type !== 'all') {
+          const t = list.filter((q) => q.type === session.type);
+          if (t.length) list = t;
+        }
+        if (session.mode === 'quick5') {
+          list = list.slice(0, Math.min(5, list.length));
+        }
+        return list.length ? list : all;
+      }
+
+      function formatTimerLabel() {
+        const timed = session.mode === 'exam' || session.mode === 'quick5';
+        const sec = timed ? session.remaining : session.elapsed;
+        const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+        const ss = String(sec % 60).padStart(2, '0');
+        return `${timed ? 'باقیمانده' : 'زمان'}: ${toFa(`${mm}:${ss}`)}`;
+      }
+
+      function startTimer() {
+        clearInterval(session.timer);
+        session.timer = setInterval(() => {
+          session.elapsed += 1;
+          if (session.mode === 'exam' || session.mode === 'quick5') {
+            session.remaining = Math.max(0, session.remaining - 1);
+            if (session.remaining === 0) { finishSession(); return; }
+          }
+          const el = document.getElementById('timerText');
+          if (el) el.textContent = formatTimerLabel();
+        }, 1000);
+      }
+
+      function resetSession() {
+        Speech.stop();
+        session.queue = buildQueue();
+        session.idx = 0;
+        session.score = 0;
+        session.streak = 0;
+        session.hearts = 5;
+        session.answered = false;
+        session.showHint = false;
+        session.openRevealed = false;
+        session.records = [];
+        session.elapsed = 0;
+        session.remaining = session.mode === 'quick5' ? 300 : 600;
+        session.showSummary = false;
+        render();
+        startTimer();
+      }
+
+      function finishSession() {
+        Speech.stop();
+        clearInterval(session.timer);
+        const total = session.queue.length || 1;
+        const ok = session.records.filter((r) => r.isCorrect).length;
+        state.history.unshift({
+          date: new Date().toLocaleDateString('fa-IR'),
+          range: session.range,
+          mode: session.mode,
+          correct: ok,
+          total: session.queue.length,
+          grade20: Number(((ok / total) * 20).toFixed(1))
+        });
+        state.history = state.history.slice(0, 30);
+        saveState();
+        session.showSummary = true;
+        render();
+      }
+
+      function recordAnswer(q, isCorrect, userAns) {
+        Speech.stop();
+        const gain = isCorrect ? 10 + Math.min(10, session.streak * 2) : 0;
+        session.score += gain;
+        state.xp += isCorrect ? 15 : 3;
+        if (isCorrect) {
+          session.streak += 1;
+          state.bestStreak = Math.max(state.bestStreak, session.streak);
+          state.mistakeIds = state.mistakeIds.filter((id) => id !== q.id);
+          FX.ok();
+        } else {
+          session.streak = 0;
+          if (state.heartsEnabled) session.hearts = Math.max(0, session.hearts - 1);
+          if (!state.mistakeIds.includes(q.id)) state.mistakeIds.push(q.id);
+          FX.err();
+        }
+        session.records.push({ q, isCorrect, userAns, gain });
+        session.answered = true;
+        saveState();
+        updateHeader();
+        render();
+      }
+
+      function refreshEssayStats(text, qId) {
+        const el = document.getElementById('essayStats');
+        if (!el) return;
+        const q = getAllQuestions().find((x) => x.id === qId);
+        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+        const kws = q?.keywords || [];
+        const hit = kws.filter((k) => norm(text).includes(norm(k))).length;
+        const pct = kws.length ? Math.round((hit / kws.length) * 100) : 0;
+        el.textContent = `کلمات: ${toFa(words)} • کلیدواژه: ${toFa(hit)}/${toFa(kws.length)} (${toFa(pct)}٪)`;
+      }
+
+      function applyTheme() {
+        document.body.classList.remove('theme-dark', 'theme-night', 'theme-contrast', 'accent-amber', 'accent-emerald');
+        if (state.theme !== 'light') document.body.classList.add(`theme-${state.theme}`);
+        if (state.accent !== 'teal') document.body.classList.add(`accent-${state.accent}`);
+        document.body.style.fontSize = `${state.fontSize}px`;
+      }
+
+      function updateStorageBadge() {
+        const el = document.getElementById('storageBadge');
+        if (el) el.textContent = usingMemoryFallback ? 'حافظه موقت' : 'ذخیره محلی';
+      }
+
+      function updateHeader() {
+        const lvl = Math.floor(state.xp / 100) + 1;
+        const xpEl = document.getElementById('xpBadge');
+        if (xpEl) xpEl.textContent = `سطح ${toFa(lvl)} • ${toFa(state.xp)} XP • 🔥 ${toFa(state.bestStreak)}`;
+        const sb = document.getElementById('soundBtn');
+        if (sb) { sb.setAttribute('aria-pressed', String(state.sound)); sb.textContent = state.sound ? '🔊 صدا' : '🔇 خاموش'; }
+        const hc = document.getElementById('heartsCheckbox');
+        if (hc) hc.checked = Boolean(state.heartsEnabled);
+        const ms = document.getElementById('modeSelect');
+        if (ms) ms.value = session.mode;
+        updateStorageBadge();
+      }
+
+      function renderFilterBars() {
+        const rb = document.getElementById('rangeFilterBar');
+        if (rb) {
+          rb.innerHTML = PAGE_RANGES.map((r) => `
+            <button type="button" data-range="${r.id}" class="smooth-btn px-2.5 py-1 rounded-xl border text-xs font-bold ${session.range === r.id ? 'accent-border accent-soft-bg accent-text' : 'border-slate-200 bg-white/85 text-slate-800'}">${r.label}</button>
+          `).join('');
+        }
+        const tb = document.getElementById('typeFilterBar');
+        if (tb) {
+          tb.innerHTML = TYPES.map((t) => `
+            <button type="button" data-type="${t.id}" class="smooth-btn px-2.5 py-1 rounded-xl border text-xs font-bold ${session.type === t.id ? 'accent-border accent-soft-bg accent-text' : 'border-slate-200 bg-white/85 text-slate-800'}">${t.label}</button>
+          `).join('');
+        }
+      }
+
+      function rangeLabel(id) {
+        return PAGE_RANGES.find((r) => r.id === id)?.label || 'سفارشی';
+      }
+
+      function render() {
+        try {
+          applyTheme();
+          renderFilterBars();
+          updateHeader();
+          const stage = document.getElementById('stage');
+          if (!stage) return;
+
+          if (!session.queue.length) session.queue = buildQueue();
+
+          if (session.showSummary) {
+            stage.innerHTML = renderSummary();
+            bindStageEvents();
+            return;
+          }
+
+          const q = session.queue[session.idx] || session.queue[0];
+          const prevRec = session.records.find((r) => r.q.id === q.id);
+          const locked = session.mode === 'exam' && Boolean(prevRec);
+          const pct = Math.round(((session.idx + (session.answered || locked ? 1 : 0)) / session.queue.length) * 100);
+          const last = session.records[session.records.length - 1];
+          const draft = state.drafts[q.id] || '';
+          const isFlagged = state.flaggedIds.includes(q.id);
+          const isCustom = state.customQuestions.some((c) => c.id === q.id);
+
+          let inputHtml = '';
+          if (q.type === 'mcq') {
+            inputHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${(q.options || [])}.map((opt, i) => `
+              <button type="button" data-mcq="${i}" ${session.answered || locked ? 'disabled' : ''} class="smooth-btn mcq-btn p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-slate-900 text-right text-sm font-bold hover:accent-border disabled:opacity-70">
+                ${toFa(i + 1)}) ${esc(opt)}
+              </button>`).join('')}</div>`;
+          } else if (q.type === 'tf') {
+            inputHtml = `<div class="grid grid-cols-2 gap-3">
+              <button type="button" data-tf="true" ${session.answered || locked ? 'disabled' : ''} class="smooth-btn tf-btn p-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50 text-emerald-950 font-black text-base disabled:opacity-70">صحیح ✓</button>
+              <button type="button" data-tf="false" ${session.answered || locked ? 'disabled' : ''} class="smooth-btn tf-btn p-4 rounded-2xl border-2 border-rose-200 bg-rose-50 text-rose-950 font-black text-base disabled:opacity-70">غلط ✕</button>
+            </div>`;
+          } else if (q.type === 'fill') {
+            inputHtml = `<div class="space-y-3">
+              <input id="fillInput" type="text" ${session.answered || locked ? 'disabled' : ''} value="${esc(draft)}" placeholder="پاسخ جای خالی را بنویسید..." class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:accent-border" />
+              ${!(session.answered || locked) ? `<button type="button" id="fillSubmit" class="smooth-btn px-5 py-2.5 rounded-2xl accent-bg text-white text-sm font-bold">ثبت پاسخ</button>` : ''}
+            </div>`;
+          } else {
+            inputHtml = `<div class="space-y-3">
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="micBtn" ${locked ? 'disabled' : ''} class="smooth-btn px-4 py-2 rounded-2xl bg-rose-600 text-white text-xs sm:text-sm font-bold disabled:opacity-60">🎙 ${Speech.isListening() ? 'توقف ضبط' : 'دیکتهٔ صوتی (fa-IR)'}</button>
+                <button type="button" id="voiceModeBtn" class="smooth-btn px-3 py-2 rounded-2xl border border-slate-300 bg-white text-slate-900 text-xs font-bold">حالت: ${state.voiceMode === 'replace' ? 'جایگزینی' : 'افزودن'}</button>
+                <button type="button" id="formalBtn" class="smooth-btn px-3 py-2 rounded-2xl bg-teal-100 text-teal-950 text-xs font-bold">رسمی‌سازی</button>
+                <button type="button" id="undoBtn" class="smooth-btn px-3 py-2 rounded-2xl bg-slate-100 text-slate-900 text-xs font-bold">واگرد</button>
+                <button type="button" id="clearOpenBtn" class="smooth-btn px-3 py-2 rounded-2xl bg-amber-100 text-amber-950 text-xs font-bold">پاک کردن</button>
+              </div>
+              <div class="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-slate-100 text-slate-800 text-xs font-bold">
+                <span class="inline-flex items-end gap-0.5 h-3.5 ${Speech.isListening() ? '' : 'opacity-40'}">
+                  <span class="w-1 h-2.5 bg-rose-600 rounded wave-bar"></span>
+                  <span class="w-1 h-3.5 bg-rose-600 rounded wave-bar" style="animation-delay:.15s"></span>
+                  <span class="w-1 h-2 bg-rose-600 rounded wave-bar" style="animation-delay:.3s"></span>
+                </span>
+                <span id="voiceStatus">${Speech.supported() ? 'آمادهٔ ضبط صوتی (کلید M)' : 'مرورگر از دیکتهٔ صوتی پشتیبانی نمی‌کند؛ تایپ کنید.'}</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">${(q.keywords || [])}.map((k) => `<button type="button" data-kw="${esc(k)}" class="smooth-btn kw-btn px-2.5 py-1 rounded-full accent-soft-bg accent-text text-xs font-bold">+ ${esc(k)}</button>`).join('')}</div>
+              <textarea id="openTextarea" rows="4" ${session.answered || locked ? 'disabled' : ''} placeholder="با صدا بگویید یا بنویسید..." class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:accent-border">${esc(draft)}</textarea>
+              <div id="essayStats" class="text-xs muted-text"></div>
+              ${!(session.answered || locked) && !session.openRevealed ? `<button type="button" id="revealOpenBtn" class="smooth-btn px-5 py-2.5 rounded-2xl accent-bg text-white text-sm font-bold">نمایش پاسخ نمونه و خودارزیابی</button>` : ''}
+              ${session.openRevealed && !(session.answered || locked) ? `
+                <div class="p-4 rounded-2xl bg-teal-50 border border-teal-200 text-slate-950 space-y-2 animate-pop">
+                  <div class="text-xs font-extrabold text-teal-900">پاسخ نمونه:</div>
+                  <div class="text-sm font-bold">${esc(q.modelAnswer)}</div>
+                  <div class="flex gap-2 pt-1">
+                    <button type="button" id="selfGoodBtn" class="smooth-btn px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold">درست بود</button>
+                    <button type="button" id="selfBadBtn" class="smooth-btn px-4 py-2 rounded-xl bg-rose-700 text-white text-xs font-bold">نیاز به مرور</button>
+                  </div>
+                </div>` : ''}
+            </div>`;
+          }
+
+          const activeFb = (session.answered && last && last.q.id === q.id) ? last : (locked ? prevRec : null);
+          const fbHtml = activeFb ? `
+            <div class="p-4 rounded-2xl border-2 animate-pop ${activeFb.isCorrect ? 'bg-emerald-50 border-emerald-300 text-emerald-950' : 'bg-rose-50 border-rose-300 text-rose-950 animate-shake'}">
+              <div class="font-black text-sm">${activeFb.isCorrect ? `درست! (+${toFa(activeFb.gain)} امتیاز)` : 'نیاز به مرور بیشتر'}</div>
+              <div class="text-xs sm:text-sm mt-1">پاسخ درست: <strong>${esc(q.modelAnswer)}</strong></div>
+              <div class="text-xs mt-1 opacity-90">${esc(q.explanation)}</div>
+            </div>` : '';
+
+          const hintHtml = session.showHint && q.hint ? `
+            <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 text-xs font-bold animate-pop">راهنما: ${esc(q.hint)}</div>` : '';
+
+          stage.innerHTML = `
+            <section class="space-y-3 animate-pop">
+              <div class="glass-card rounded-3xl p-4 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+                  <span>سؤال ${toFa(session.idx + 1)} از ${toFa(session.queue.length)} • ${esc(rangeLabel(q.range))}</span>
+                  <span id="timerText">${formatTimerLabel()}</span>
+                  <span>امتیاز: ${toFa(session.score)}</span>
+                  <span>رشته: ${toFa(session.streak)}🔥</span>
+                  ${state.heartsEnabled ? `<span>${'❤️'.repeat(session.hearts) || '۰'}</span>` : ''}
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+                  <div class="h-full accent-bg transition-all duration-300" style="width:${pct}%"></div>
+                </div>
+              </div>
+
+              <article class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="px-3 py-1 rounded-full accent-soft-bg accent-text text-xs font-extrabold">${esc(q.typeLabel)} • ${esc(rangeLabel(q.range))}</span>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <input id="jumpInput" type="number" min="1" max="${session.queue.length}" value="${session.idx + 1}" aria-label="شماره سؤال" class="w-16 px-2 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs font-bold text-center" />
+                    <button type="button" id="jumpBtn" class="smooth-btn px-2.5 py-1.5 rounded-xl bg-slate-200 text-slate-900 text-xs font-bold">برو</button>
+                    <button type="button" id="hintBtn" class="smooth-btn px-2.5 py-1.5 rounded-xl bg-amber-100 text-amber-950 text-xs font-bold">راهنما</button>
+                    <button type="button" id="flagBtn" class="smooth-btn px-3 py-1.5 rounded-xl text-xs font-bold ${isFlagged ? 'bg-amber-400 text-slate-950' : 'bg-slate-100 text-slate-900'}">${isFlagged ? '★ نشان‌شده' : '☆ نشان'}</button>
+                    <button type="button" id="ttsBtn" class="smooth-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-900 text-xs font-bold">🔊 خواندن</button>
+                    ${isCustom ? `<button type="button" id="delCustomBtn" class="smooth-btn px-2.5 py-1.5 rounded-xl bg-rose-100 text-rose-900 text-xs font-bold">حذف</button>` : ''}
+                  </div>
+                </div>
+                <h2 class="text-base sm:text-xl font-black leading-relaxed">${esc(q.prompt)}</h2>
+                ${hintHtml}
+                ${inputHtml}
+                ${fbHtml}
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200/70">
+                  <div class="flex gap-2">
+                    <button type="button" id="prevBtn" ${session.idx === 0 ? 'disabled' : ''} class="smooth-btn px-4 py-2 rounded-2xl border border-slate-300 bg-white text-slate-900 text-xs font-bold disabled:opacity-40">قبلی (P)</button>
+                    ${!(session.answered || locked) ? `<button type="button" id="skipBtn" class="smooth-btn px-4 py-2 rounded-2xl bg-slate-200 text-slate-900 text-xs font-bold">رد شدن</button>` : ''}
+                  </div>
+                  <div class="flex gap-2">
+                    <button type="button" id="finishBtn" class="smooth-btn px-4 py-2 rounded-2xl bg-amber-100 text-amber-950 text-xs font-bold">کارنامه</button>
+                    <button type="button" id="nextBtn" class="smooth-btn px-5 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-bold">${session.idx + 1 >= session.queue.length ? 'پایان' : 'بعدی (N)'}</button>
+                  </div>
+                </div>
+              </article>
+            </section>`;
+          bindStageEvents();
+        } catch (err) {
+          showErrorBanner(`خطا در رندر سؤال: ${err?.message || 'نامشخص'}`);
+        }
+      }
+
+      function renderSummary() {
+        const total = session.queue.length || 1;
+        const ok = session.records.filter((r) => r.isCorrect).length;
+        const pct = Math.round((ok / total) * 100);
+        const grade = ((ok / total) * 20).toFixed(1);
+        const breakdown = ['fill', 'tf', 'mcq', 'open'].map((tp) => {
+          const recs = session.records.filter((r) => r.q.type === tp);
+          const c = recs.filter((r) => r.isCorrect).length;
+          const label = TYPES.find((t) => t.id === tp)?.label || tp;
+          const p = recs.length ? Math.round((c / recs.length) * 100) : 0;
+          return { label, c, total: recs.length, p };
+        });
+
+        return `
+          <section class="glass-card rounded-3xl p-5 sm:p-7 space-y-4 animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-xl sm:text-2xl font-black">کارنامهٔ آزمون (${esc(rangeLabel(session.range))})</h2>
+                <p class="text-xs sm:text-sm muted-text">${toFa(ok)} از ${toFa(session.queue.length)} درست (${toFa(pct)}٪) • نمرهٔ ۲۰: ${toFa(grade)} • امتیاز: ${toFa(session.score)}</p>
+              </div>
+              <div class="flex flex-wrap gap-2 no-print">
+                <button type="button" id="retryMistakesBtn" class="smooth-btn px-3 py-2 rounded-xl bg-rose-700 text-white text-xs font-bold">تکرار غلط‌ها</button>
+                <button type="button" id="copyMdBtn" class="smooth-btn px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">کپی Markdown</button>
+                <button type="button" id="dlJsonBtn" class="smooth-btn px-3 py-2 rounded-xl bg-teal-700 text-white text-xs font-bold">JSON</button>
+                <button type="button" id="dlCsvBtn" class="smooth-btn px-3 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold">CSV</button>
+                <button type="button" onclick="window.print()" class="smooth-btn px-3 py-2 rounded-xl bg-amber-700 text-white text-xs font-bold">چاپ</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              ${breakdown.map((b) => `
+                <div class="p-3 rounded-2xl border border-slate-200/80 bg-white/85 text-slate-900 space-y-1">
+                  <div class="text-xs font-extrabold">${esc(b.label)}</div>
+                  <div class="text-xs muted-text">${toFa(b.c)}/${toFa(b.total)} (${toFa(b.p)}٪)</div>
+                  <div class="h-1.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full accent-bg" style="width:${b.p}%"></div></div>
+                </div>`).join('')}
+            </div>
+            <div class="space-y-2 max-h-80 overflow-y-auto">
+              ${session.records.map((r, i) => `
+                <div class="p-3 rounded-2xl border text-xs sm:text-sm ${r.isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-950' : 'bg-rose-50 border-rose-200 text-rose-950'}">
+                  <div class="font-extrabold">${toFa(i + 1)}. [${esc(rangeLabel(r.q.range))}] ${esc(r.q.prompt)}</div>
+                  <div class="mt-1">پاسخ شما: ${esc(r.userAns)} | پاسخ نمونه: ${esc(r.q.modelAnswer)}</div>
+                </div>`).join('') || '<div class="text-sm muted-text">هنوز پاسخی ثبت نشده است.</div>'}
+            </div>
+            <button type="button" id="restartBtn" class="smooth-btn px-5 py-2.5 rounded-2xl accent-bg text-white text-sm font-bold no-print">شروع مجدد</button>
+          </section>`;
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => toast('گزارش Markdown کپی شد.')).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+          toast('گزارش Markdown کپی شد.');
+        } catch { toast('کپی انجام نشد.', 'warn'); }
+      }
+
+      function bindStageEvents() {
+        if (session.showSummary) {
+          document.getElementById('restartBtn')?.addEventListener('click', resetSession);
+          document.getElementById('retryMistakesBtn')?.addEventListener('click', () => { session.mode = 'mistakes'; resetSession(); });
+          document.getElementById('copyMdBtn')?.addEventListener('click', () => {
+            const md = session.records.map((r, i) => `${i + 1}. ${r.q.prompt}\n- شما: ${r.userAns}\n- نمونه: ${r.q.modelAnswer}`).join('\n\n');
+            copyText(md);
+          });
+          document.getElementById('dlJsonBtn')?.addEventListener('click', () => downloadFile('quiz-report.json', JSON.stringify(state.history, null, 2), 'application/json'));
+          document.getElementById('dlCsvBtn')?.addEventListener('click', () => {
+            const csv = ['date,range,mode,correct,total,grade20', ...state.history.map((h) => `${h.date},${h.range},${h.mode},${h.correct},${h.total},${h.grade20}`)].join('\n');
+            downloadFile('quiz-report.csv', csv, 'text/csv;charset=utf-8;');
+          });
+          return;
+        }
+
+        const q = session.queue[session.idx] || session.queue[0];
+        if (!q) return;
+        const locked = session.mode === 'exam' && session.records.some((r) => r.q.id === q.id);
+
+        document.querySelectorAll('.mcq-btn').forEach((b) => b.addEventListener('click', () => {
+          if (session.answered || locked) return;
+          const i = Number(b.dataset.mcq);
+          recordAnswer(q, i === q.correctIndex, q.options?.[i] || '');
+        }));
+
+        document.querySelectorAll('.tf-btn').forEach((b) => b.addEventListener('click', () => {
+          if (session.answered || locked) return;
+          const val = b.dataset.tf === 'true';
+          recordAnswer(q, val === q.correctBool, val ? 'صحیح' : 'غلط');
+        }));
+
+        document.getElementById('fillSubmit')?.addEventListener('click', () => {
+          if (session.answered || locked) return;
+          const raw = (document.getElementById('fillInput')?.value || '').trim();
+          if (!raw) { toast('پاسخ را وارد کنید.', 'warn'); return; }
+          const n = norm(raw);
+          const ok = (q.accepted || []).some((a) => norm(a) === n || n.includes(norm(a)));
+          recordAnswer(q, ok, raw);
+        });
+
+        const ta = document.getElementById('openTextarea');
+        if (ta) {
+          refreshEssayStats(ta.value, q.id);
+          ta.addEventListener('input', () => { state.drafts[q.id] = ta.value; saveState(); refreshEssayStats(ta.value, q.id); });
+        }
+
+        document.getElementById('micBtn')?.addEventListener('click', () => {
+          if (locked) return;
+          if (Speech.isListening()) { Speech.stop(); render(); }
+          else {
+            Speech.start('openTextarea', q.id, (st, msg) => {
+              const el = document.getElementById('voiceStatus');
+              if (el) el.textContent = msg;
+              const mb = document.getElementById('micBtn');
+              if (mb) mb.textContent = st === 'listening' ? '🎙 توقف ضبط' : '🎙 دیکتهٔ صوتی (fa-IR)';
+            });
+          }
+        });
+
+        document.getElementById('voiceModeBtn')?.addEventListener('click', () => {
+          state.voiceMode = state.voiceMode === 'append' ? 'replace' : 'append';
+          saveState(); render();
+        });
+        document.getElementById('formalBtn')?.addEventListener('click', () => {
+          const el = document.getElementById('openTextarea');
+          if (!el || !el.value.trim()) return;
+          el.value = formalFa(el.value);
+          state.drafts[q.id] = el.value; saveState(); refreshEssayStats(el.value, q.id);
+          toast('متن رسمی شد.');
+        });
+        document.getElementById('undoBtn')?.addEventListener('click', () => Speech.undo('openTextarea', q.id));
+        document.getElementById('clearOpenBtn')?.addEventListener('click', () => {
+          const el = document.getElementById('openTextarea');
+          if (!el) return;
+          el.value = ''; delete state.drafts[q.id]; saveState(); refreshEssayStats('', q.id);
+        });
+        document.querySelectorAll('.kw-btn').forEach((b) => b.addEventListener('click', () => {
+          const el = document.getElementById('openTextarea');
+          if (!el || session.answered || locked) return;
+          el.value = cleanFa(el.value ? `${el.value} ${b.dataset.kw}` : b.dataset.kw);
+          state.drafts[q.id] = el.value; saveState(); refreshEssayStats(el.value, q.id);
+        }));
+        document.getElementById('revealOpenBtn')?.addEventListener('click', () => { Speech.stop(); session.openRevealed = true; render(); });
+        document.getElementById('selfGoodBtn')?.addEventListener('click', () => recordAnswer(q, true, (document.getElementById('openTextarea')?.value || '').trim() || 'پاسخ صوتی/متنی'));
+        document.getElementById('selfBadBtn')?.addEventListener('click', () => recordAnswer(q, false, (document.getElementById('openTextarea')?.value || '').trim() || 'نیاز به مرور'));
+
+        document.getElementById('hintBtn')?.addEventListener('click', () => { session.showHint = !session.showHint; render(); });
+        document.getElementById('ttsBtn')?.addEventListener('click', () => Speech.speak(q.prompt));
+        document.getElementById('flagBtn')?.addEventListener('click', () => {
+          if (state.flaggedIds.includes(q.id)) state.flaggedIds = state.flaggedIds.filter((id) => id !== q.id);
+          else state.flaggedIds.push(q.id);
+          saveState(); render();
+        });
+        document.getElementById('delCustomBtn')?.addEventListener('click', () => {
+          state.customQuestions = state.customQuestions.filter((c) => c.id !== q.id);
+          state.mistakeIds = state.mistakeIds.filter((id) => id !== q.id);
+          state.flaggedIds = state.flaggedIds.filter((id) => id !== q.id);
+          delete state.drafts[q.id];
+          saveState(); resetSession(); toast('سؤال سفارشی حذف شد.');
+        });
+        document.getElementById('jumpBtn')?.addEventListener('click', () => {
+          const val = Number(document.getElementById('jumpInput')?.value);
+          if (Number.isInteger(val) && val >= 1 && val <= session.queue.length) {
+            Speech.stop(); session.idx = val - 1; session.answered = false; session.showHint = false; session.openRevealed = false; render();
+          } else {
+            toast('شماره سؤال نامعتبر است.', 'warn');
+          }
+        });
+        document.getElementById('prevBtn')?.addEventListener('click', () => {
+          if (session.idx > 0) { Speech.stop(); session.idx -= 1; session.answered = false; session.showHint = false; session.openRevealed = false; render(); }
+        });
+        document.getElementById('skipBtn')?.addEventListener('click', () => recordAnswer(q, false, 'رد شد'));
+        document.getElementById('finishBtn')?.addEventListener('click', finishSession);
+        document.getElementById('nextBtn')?.addEventListener('click', () => {
+          Speech.stop();
+          if (session.idx + 1 >= session.queue.length) finishSession();
+          else { session.idx += 1; session.answered = false; session.showHint = false; session.openRevealed = false; render(); }
+        });
+      }
+
+      function downloadFile(name, content, type) {
+        const url = URL.createObjectURL(new Blob([content], { type }));
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function openModal(title, html) {
+        const bd = document.getElementById('modalBackdrop');
+        const cd = document.getElementById('modalCard');
+        if (!bd || !cd) return;
+        lastFocusedEl = document.activeElement;
+        cd.innerHTML = `<div class="flex items-center justify-between border-b border-slate-200/70 pb-3"><h3 id="modalTitle" class="text-lg font-black">${esc(title)}</h3><button type="button" id="closeModal" class="smooth-btn px-3 py-1.5 rounded-xl bg-slate-200 text-slate-900 text-xs font-bold">بستن</button></div>${html}`;
+        bd.classList.remove('hidden'); bd.classList.add('flex');
+        document.getElementById('closeModal')?.addEventListener('click', closeModal);
+        document.getElementById('closeModal')?.focus();
+      }
+
+      function closeModal() {
+        const bd = document.getElementById('modalBackdrop');
+        if (!bd) return;
+        bd.classList.add('hidden'); bd.classList.remove('flex');
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+          lastFocusedEl.focus();
+          lastFocusedEl = null;
+        }
+      }
+
+      function openCapsModal() {
+        const items = Array.from({ length: 500 }, (_, i) => ({
+          id: i + 1,
+          cat: CAP_CATEGORIES[Math.floor(i / 50)]
+        }));
+        openModal('فهرست ۵۰۰ قابلیت (۱ تا ۵۰۰ در ۱۰ دستهٔ ۵۰تایی)', `
+          <input id="capFilter" type="text" placeholder="جستجو شماره یا دسته..." class="w-full px-3 py-2 rounded-xl border bg-white text-slate-900 text-sm" />
+          <div id="capList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[55vh] overflow-y-auto"></div>`);
+        const draw = () => {
+          const q = norm(document.getElementById('capFilter')?.value || '');
+          const filtered = items.filter((c) => !q || String(c.id).includes(q) || norm(c.cat).includes(q)).slice(0, 150);
+          const box = document.getElementById('capList');
+          if (box) box.innerHTML = filtered.map((c) => `<div class="p-2.5 rounded-xl border bg-white/95 text-slate-900 text-xs font-bold flex justify-between"><span>#${toFa(c.id)} — ${esc(c.cat)}</span><span class="text-emerald-700">ثبت‌شده</span></div>`).join('');
+        };
+        draw();
+        document.getElementById('capFilter')?.addEventListener('input', draw);
+      }
+
+      function openSettingsModal() {
+        openModal('تنظیمات ظاهر و صدا', `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+            <label class="space-y-1"><span class="font-bold">تم</span><select id="sTheme" class="w-full p-2.5 rounded-xl border bg-white text-slate-900"><option value="light" ${state.theme==='light'?'selected':''}>روشن</option><option value="dark" ${state.theme==='dark'?'selected':''}>تاریک</option><option value="night" ${state.theme==='night'?'selected':''}>شب‌مطالعه گرم</option><option value="contrast" ${state.theme==='contrast'?'selected':''}>کنتراست بالا</option></select></label>
+            <label class="space-y-1"><span class="font-bold">رنگ تاکیدی</span><select id="sAccent" class="w-full p-2.5 rounded-xl border bg-white text-slate-900"><option value="teal" ${state.accent==='teal'?'selected':''}>فیروزه‌ای</option><option value="amber" ${state.accent==='amber'?'selected':''}>کهربایی</option><option value="emerald" ${state.accent==='emerald'?'selected':''}>زمردی</option></select></label>
+            <label class="space-y-1"><span class="font-bold">فونت (${state.fontSize}px)</span><input id="sFont" type="range" min="14" max="22" value="${state.fontSize}" class="w-full" /></label>
+            <label class="space-y-1"><span class="font-bold">سرعت TTS (${state.ttsRate}x)</span><input id="sRate" type="range" min="0.75" max="1.5" step="0.05" value="${state.ttsRate}" class="w-full" /></label>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button type="button" id="saveSet" class="smooth-btn px-5 py-2.5 rounded-xl accent-bg text-white text-xs font-bold">ذخیره</button>
+            <button type="button" id="wipeSet" class="smooth-btn px-4 py-2.5 rounded-xl bg-rose-100 text-rose-900 text-xs font-bold">بازنشانی</button>
+          </div>`);
+        document.getElementById('saveSet')?.addEventListener('click', () => {
+          state.theme = document.getElementById('sTheme')?.value || 'light';
+          state.accent = document.getElementById('sAccent')?.value || 'teal';
+          state.fontSize = Number(document.getElementById('sFont')?.value) || 16;
+          state.ttsRate = Number(document.getElementById('sRate')?.value) || 1;
+          saveState(); closeModal(); render(); toast('تنظیمات ذخیره شد.');
+        });
+        document.getElementById('wipeSet')?.addEventListener('click', () => {
+          state = defaultState(); saveState(); closeModal(); resetSession(); toast('داده‌ها بازنشانی شدند.');
+        });
+      }
+
+      function openAddQuestionModal() {
+        openModal('افزودن سؤال سفارشی', `
+          <div class="space-y-3 text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <label class="space-y-1"><span class="font-bold">درس</span><select id="qRange" class="w-full p-2.5 rounded-xl border bg-white text-slate-900">${PAGE_RANGES.filter((r)=>r.id!=='all').map((r)=>`<option value="${r.id}">${r.label}</option>`).join('')}</select></label>
+              <label class="space-y-1"><span class="font-bold">نوع سؤال</span><select id="qType" class="w-full p-2.5 rounded-xl border bg-white text-slate-900"><option value="open">تشریحی</option><option value="fill">کامل کنید</option><option value="tf">صحیح/غلط</option></select></label>
+            </div>
+            <textarea id="qPrompt" rows="3" placeholder="متن سؤال را بنویسید..." class="w-full p-3 rounded-xl border bg-white text-slate-900"></textarea>
+            <input id="qAns" type="text" placeholder="پاسخ نمونه..." class="w-full p-3 rounded-xl border bg-white text-slate-900" />
+            <button type="button" id="saveCustomQ" class="smooth-btn px-5 py-2.5 rounded-xl accent-bg text-white text-xs font-bold">افزودن به آزمون</button>
+          </div>`);
+        document.getElementById('saveCustomQ')?.addEventListener('click', () => {
+          const prompt = (document.getElementById('qPrompt')?.value || '').trim();
+          const ans = (document.getElementById('qAns')?.value || '').trim() || 'پاسخ ثبت‌شده';
+          const range = document.getElementById('qRange')?.value || 'lesson-2';
+          const type = document.getElementById('qType')?.value || 'open';
+          if (!prompt) { toast('متن سؤال را وارد کنید.', 'warn'); return; }
+          state.customQuestions.push({
+            id: Date.now(),
+            lesson: range,
+            range,
+            page: Number(range.replace('lesson-', '')) || 2,
+            type,
+            typeLabel: type === 'fill' ? 'کامل کنید' : type === 'tf' ? 'صحیح/غلط' : 'تشریحی',
+            hint: 'سؤال افزوده‌شده توسط کاربر.',
+            prompt,
+            accepted: [ans],
+            correctBool: norm(ans).includes('صحیح') || norm(ans) === 'true',
+            modelAnswer: ans,
+            explanation: 'سؤال سفارشی کاربر.',
+            keywords: ans.split(/\s+/).slice(0, 4)
+          });
+          saveState(); closeModal(); resetSession(); toast('سؤال سفارشی اضافه شد.');
+        });
+      }
+
+      document.getElementById('rangeFilterBar')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-range]');
+        if (!btn) return;
+        session.range = btn.dataset.range;
+        resetSession();
+      });
+
+      document.getElementById('typeFilterBar')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-type]');
+        if (!btn) return;
+        session.type = btn.dataset.type;
+        resetSession();
+      });
+
+      document.getElementById('modeSelect')?.addEventListener('change', (e) => {
+        session.mode = e.target.value;
+        resetSession();
+      });
+
+      document.getElementById('heartsCheckbox')?.addEventListener('change', (e) => {
+        state.heartsEnabled = Boolean(e.target.checked);
+        saveState(); render();
+      });
+
+      document.querySelectorAll('[data-action]').forEach((b) => b.addEventListener('click', () => {
+        const a = b.dataset.action;
+        if (a === 'caps') openCapsModal();
+        else if (a === 'add-q') openAddQuestionModal();
+        else if (a === 'settings') openSettingsModal();
+        else if (a === 'report') { Speech.stop(); session.showSummary = true; render(); }
+        else if (a === 'mistakes') { session.mode = 'mistakes'; resetSession(); }
+        else if (a === 'reset-filter') { session.range = 'all'; session.type = 'all'; session.mode = 'practice'; resetSession(); }
+        else if (a === 'sound') { state.sound = !state.sound; saveState(); updateHeader(); }
+      }));
+
+      document.getElementById('modalBackdrop')?.addEventListener('click', (e) => {
+        if (e.target.id === 'modalBackdrop') closeModal();
+      });
+
+      document.getElementById('reloadSafeBtn')?.addEventListener('click', () => {
+        try { window.location.reload(); } catch { resetSession(); }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { closeModal(); return; }
+        const modalOpen = !document.getElementById('modalBackdrop')?.classList.contains('hidden');
+        const tag = document.activeElement?.tagName;
+        if (modalOpen || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || session.showSummary) return;
+        const q = session.queue[session.idx];
+        if (!q) return;
+        const k = e.key.toLowerCase();
+        if (k === 'n' || e.key === 'ArrowRight') document.getElementById('nextBtn')?.click();
+        else if (k === 'p' || e.key === 'ArrowLeft') document.getElementById('prevBtn')?.click();
+        else if (k === 'm' && q.type === 'open') document.getElementById('micBtn')?.click();
+        else if (q.type === 'mcq' && ['1', '2', '3', '4'].includes(e.key)) document.querySelector(`[data-mcq="${Number(e.key) - 1}"]`)?.click();
+      });
+
+      window.addEventListener('error', (ev) => showErrorBanner(`خطای زمان اجرا: ${ev?.message || 'نامشخص'}`));
+
+      function initApp() {
+        try {
+          resetSession();
+        } catch (err) {
+          showErrorBanner(`خطای مقداردهی اولیه: ${err?.message || 'نامشخص'}`);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp, { once: true });
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
