@@ -1,41 +1,464 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>جعبه لایتنر من</title>
-    <style>
-        body { font-family: Tahoma, sans-serif; padding: 20px; line-height: 1.6; }
-        .card { border: 1px solid #ccc; padding: 15px; margin-bottom: 10px; border-radius: 8px; }
-        input, button { width: 100%; padding: 10px; margin-top: 5px; box-sizing: border-box; }
-        button { background-color: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جعبه لایتنر پایه نهم</title>
+  <style>
+    :root {
+      --bg: #f3f5f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #16a34a;
+      --primary-dark: #15803d;
+      --accent: #2563eb;
+      --danger: #dc2626;
+      --border: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Tahoma, "Vazirmatn", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: opacity 0.15s ease, transform 0.05s ease;
+    }
+
+    button:active { transform: scale(0.99); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-ghost { background: #e5e7eb; color: var(--text); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .toolbar input, .toolbar select {
+      flex: 1 1 180px;
+    }
+
+    .word-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .word-item:last-child { border-bottom: none; }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: var(--accent);
+      margin-right: 6px;
+    }
+
+    .muted { color: var(--muted); font-size: 0.9rem; }
+
+    .quiz-box {
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .quiz-word {
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .quiz-answer {
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+      background: #f0fdf4;
+      border: 1px dashed var(--primary);
+      border-radius: 10px;
+      padding: 12px;
+      margin: 14px auto;
+      max-width: 460px;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 600px) {
+      .stats { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
 </head>
 <body>
-    <h2>افزودن کلمه جدید</h2>
-    <input type="text" id="word" placeholder="کلمه">
-    <input type="text" id="meaning" placeholder="معنی">
-    <button onclick="saveWord()">ذخیره</button>
+  <div class="container">
+    <header>
+      <h1>جعبه لایتنر پایه نهم</h1>
+      <div class="tabs">
+        <button id="tabManage" class="btn-primary" onclick="switchTab('manage')">مدیریت کلمات</button>
+        <button id="tabQuiz" class="btn-ghost" onclick="switchTab('quiz')">آزمون لایتنر</button>
+      </div>
+    </header>
 
-    <h2>کلمات من</h2>
-    <div id="wordList"></div>
+    <section class="stats" id="stats"></section>
 
-    <script>
-        function saveWord() {
-            let word = document.getElementById('word').value;
-            let meaning = document.getElementById('meaning').value;
-            if(!word || !meaning) return;
-            
-            let list = document.getElementById('wordList');
-            let div = document.createElement('div');
-            div.className = 'card';
-            div.innerHTML = `<strong>${word}</strong>: ${meaning}`;
-            list.appendChild(div);
-            
-            document.getElementById('word').value = '';
-            document.getElementById('meaning').value = '';
+    <section id="manageView">
+      <div class="card">
+        <h2 style="margin-top:0;font-size:1.05rem;">افزودن کلمه جدید</h2>
+        <div class="grid-form">
+          <input id="wordInput" type="text" placeholder="کلمه (فارسی / عربی / انگلیسی)" />
+          <input id="meaningInput" type="text" placeholder="معنی" />
+          <input id="noteInput" type="text" placeholder="مثال یا نکته (اختیاری)" />
+          <select id="boxInput">
+            <option value="1">جعبه ۱ (روزانه)</option>
+            <option value="2">جعبه ۲ (هر ۲ روز)</option>
+            <option value="3">جعبه ۳ (هر ۴ روز)</option>
+            <option value="4">جعبه ۴ (هفتگی)</option>
+            <option value="5">جعبه ۵ (تسلط کامل)</option>
+          </select>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-primary" onclick="addWord()">ذخیره کلمه</button>
+          <button class="btn-ghost" onclick="exportJSON()">خروجی JSON</button>
+          <button class="btn-ghost" onclick="document.getElementById('importFile').click()">ورودی JSON</button>
+          <input id="importFile" type="file" accept="application/json" class="hidden" onchange="importJSON(event)" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <input id="searchInput" type="text" placeholder="جستجو در کلمات و معنی..." oninput="renderWords()" />
+          <select id="filterBox" onchange="renderWords()">
+            <option value="all">همه جعبه‌ها</option>
+            <option value="1">جعبه ۱</option>
+            <option value="2">جعبه ۲</option>
+            <option value="3">جعبه ۳</option>
+            <option value="4">جعبه ۴</option>
+            <option value="5">جعبه ۵</option>
+          </select>
+        </div>
+        <div id="wordList"></div>
+      </div>
+    </section>
+
+    <section id="quizView" class="card hidden">
+      <div class="quiz-box" id="quizContainer"></div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'leitner_n9_words_v2';
+    const BOX_INTERVAL_DAYS = { 1: 1, 2: 2, 3: 4, 4: 7, 5: 14 };
+
+    let words = loadWords();
+    let currentQuizId = null;
+    let answerVisible = false;
+
+    function loadWords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveWords() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(words));
+      renderStats();
+      renderWords();
+    }
+
+    function addWord() {
+      const word = document.getElementById('wordInput').value.trim();
+      const meaning = document.getElementById('meaningInput').value.trim();
+      const note = document.getElementById('noteInput').value.trim();
+      const box = Number(document.getElementById('boxInput').value) || 1;
+
+      if (!word || !meaning) {
+        alert('لطفاً کلمه و معنی را وارد کن.');
+        return;
+      }
+
+      words.unshift({
+        id: Date.now() + Math.random(),
+        word,
+        meaning,
+        note,
+        box,
+        nextReview: Date.now()
+      });
+
+      document.getElementById('wordInput').value = '';
+      document.getElementById('meaningInput').value = '';
+      document.getElementById('noteInput').value = '';
+      saveWords();
+    }
+
+    function deleteWord(id) {
+      words = words.filter(w => w.id !== id);
+      saveWords();
+    }
+
+    function moveBox(id, delta) {
+      const item = words.find(w => w.id === id);
+      if (!item) return;
+      item.box = Math.min(5, Math.max(1, item.box + delta));
+      const days = BOX_INTERVAL_DAYS[item.box] || 1;
+      item.nextReview = Date.now() + days * 24 * 60 * 60 * 1000;
+      saveWords();
+    }
+
+    function renderStats() {
+      const statsEl = document.getElementById('stats');
+      let html = '';
+      for (let b = 1; b <= 5; b++) {
+        const count = words.filter(w => w.box === b).length;
+        html += `<div class="stat-box"><span class="muted">جعبه ${b}</span><strong>${count}</strong></div>`;
+      }
+      statsEl.innerHTML = html;
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderWords() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filter = document.getElementById('filterBox').value;
+      const listEl = document.getElementById('wordList');
+
+      const filtered = words.filter(w => {
+        const matchBox = filter === 'all' || String(w.box) === filter;
+        const matchText =
+          !query ||
+          w.word.toLowerCase().includes(query) ||
+          w.meaning.toLowerCase().includes(query) ||
+          (w.note && w.note.toLowerCase().includes(query));
+        return matchBox && matchText;
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = '<p class="muted" style="text-align:center;">هیچ کلمه‌ای پیدا نشد.</p>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(w => `
+        <div class="word-item">
+          <div>
+            <strong>${escapeHTML(w.word)}</strong>
+            <span class="badge">جعبه ${w.box}</span>
+            <div class="muted">${escapeHTML(w.meaning)}${w.note ? ' — ' + escapeHTML(w.note) : ''}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn-ghost" onclick="moveBox(${w.id}, 1)" title="ارتقا">+</button>
+            <button class="btn-ghost" onclick="moveBox(${w.id}, -1)" title="کاهش">-</button>
+            <button class="btn-danger" onclick="deleteWord(${w.id})">حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function switchTab(tab) {
+      const isManage = tab === 'manage';
+      document.getElementById('manageView').classList.toggle('hidden', !isManage);
+      document.getElementById('quizView').classList.toggle('hidden', isManage);
+      document.getElementById('tabManage').className = isManage ? 'btn-primary' : 'btn-ghost';
+      document.getElementById('tabQuiz').className = isManage ? 'btn-ghost' : 'btn-primary';
+      if (!isManage) startQuiz();
+    }
+
+    function startQuiz() {
+      const now = Date.now();
+      const due = words.filter(w => (w.nextReview || 0) <= now);
+      const pool = due.length ? due : words;
+
+      if (!pool.length) {
+        document.getElementById('quizContainer').innerHTML =
+          '<p class="muted">هنوز کلمه‌ای برای آزمون ثبت نشده است.</p>';
+        return;
+      }
+
+      pool.sort((a, b) => a.box - b.box);
+      currentQuizId = pool[0].id;
+      answerVisible = false;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const item = words.find(w => w.id === currentQuizId);
+      const container = document.getElementById('quizContainer');
+      if (!item) return startQuiz();
+
+      container.innerHTML = `
+        <span class="badge">جعبه ${item.box}</span>
+        <div class="quiz-word">${escapeHTML(item.word)}</div>
+        ${answerVisible ? `
+          <div class="quiz-answer">
+            <strong>معنی:</strong> ${escapeHTML(item.meaning)}
+            ${item.note ? `<div class="muted" style="margin-top:6px;">${escapeHTML(item.note)}</div>` : ''}
+          </div>
+          <div class="quiz-actions">
+            <button class="btn-primary" onclick="gradeQuiz(true)">بلد بودم (ارتقای جعبه)</button>
+            <button class="btn-danger" onclick="gradeQuiz(false)">یادم رفت (بازگشت به جعبه ۱)</button>
+          </div>
+        ` : `
+          <div class="quiz-actions">
+            <button class="btn-accent" onclick="revealAnswer()">نمایش معنی</button>
+          </div>
+        `}
+      `;
+    }
+
+    function revealAnswer() {
+      answerVisible = true;
+      renderQuiz();
+    }
+
+    function gradeQuiz(correct) {
+      const item = words.find(w => w.id === currentQuizId);
+      if (!item) return;
+      if (correct) {
+        item.box = Math.min(5, item.box + 1);
+      } else {
+        item.box = 1;
+      }
+      const days = BOX_INTERVAL_DAYS[item.box] || 1;
+      item.nextReview = Date.now() + days * 24 * 60 * 60 * 1000;
+      saveWords();
+      startQuiz();
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(words, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'leitner-words.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!Array.isArray(parsed)) throw new Error('Invalid format');
+          words = parsed;
+          saveWords();
+          alert('کلمات با موفقیت وارد شدند.');
+        } catch {
+          alert('فایل JSON معتبر نیست.');
         }
-    </script>
+      };
+      reader.readAsText(file);
+    }
+
+    renderStats();
+    renderWords();
+  </script>
 </body>
 </html>
-
